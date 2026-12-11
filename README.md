@@ -1,6 +1,6 @@
 # PWR Operator Trainer
 
-An interactive pressurized water reactor (PWR) simulator for learning how a nuclear power plant works. It runs entirely in the browser as a single HTML file.
+An interactive pressurized water reactor (PWR) simulator for learning how a nuclear power plant works. It runs entirely in the browser: plain HTML, CSS and JavaScript, with no build step or dependencies to install.
 
 **Play it:** https://immmmsimon-debug.github.io/pwr-trainer/
 
@@ -20,13 +20,46 @@ An interactive pressurized water reactor (PWR) simulator for learning how a nucl
 1. **How a nuclear power plant works**: fission and reactor control, plant layout, the turbine and generator, efficiency, safety systems and why nuclear is a clean source of energy.
 2. **Learning thermodynamics with the game**: the play loop, eight thermodynamics experiments, and the missions.
 
-The LaTeX source is in [`docs/latex/`](docs/latex/). It compiles with pdfLaTeX, so you can upload `main.tex` and the `figures` folder to Overleaf or build it locally:
+The report's text is in [`docs/report.md`](docs/report.md), and the LaTeX source is in [`docs/latex/`](docs/latex/). It compiles with pdfLaTeX, so you can upload `main.tex` and the `figures` folder to Overleaf or build it locally:
 
 ```
 cd docs/latex
 pdflatex main.tex && pdflatex main.tex
 ```
 
+To regenerate `main.tex` after editing `docs/report.md`:
+
+```
+python tools/md2tex.py docs/report.md docs/latex
+```
+
+## Slides
+
+[`docs/slides/`](docs/slides/) holds the source of the 22-slide presentation: one HTML file per slide in `slides/`, shared styles in `deck.css`, and the slide order in `deck.json`. Each slide's speaker notes are in its `<aside>` element.
+
+## Code layout
+
+```
+index.html          page markup: control room, P&ID, panels and dialogs
+css/style.css       all styling (control-room dark theme)
+js/app.js           the simulator: plant physics, controls, missions, lab, 3D view and tour
+docs/
+  report.md         report text (Markdown)
+  nuclear-plant-report.pdf
+  latex/            LaTeX source and figures
+  slides/           slide deck source
+tools/
+  md2tex.py         converts docs/report.md to docs/latex/main.tex
+```
+
+MathJax (for the equations) and Google Fonts load from their CDNs. Everything else is in this repository.
+
 ## Running locally
 
-Download `index.html` and open it in any modern browser. No install or build step is needed.
+Clone the repository and open `index.html` in any modern browser, or serve the folder:
+
+```
+python -m http.server 8000
+```
+
+and visit http://localhost:8000.

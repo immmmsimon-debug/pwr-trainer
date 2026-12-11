@@ -1,0 +1,20 @@
+{
+  "v": 5,
+  "createdOnFiles": {"v": 1, "at": "2026-12-10T19:45:00Z"},
+  "lists": "css",
+  "format": {"v": 1, "shared": ["project/deck.css"]},
+  "title": "How a nuclear power plant works",
+  "cover": "cover",
+  "order": ["cover", "energy", "fission", "control", "layout", "loops", "balance", "turbine", "carnot", "decay", "barriers", "redundancy", "accidents", "efficient", "clean", "today", "part2", "loop", "heaters", "experiments", "missions", "close"],
+  "sections": {
+    "s1": {"description": "How fission heat becomes electricity in a pressurized water reactor.", "start": "cover"},
+    "s2": {"description": "How the plant stays safe: decay heat, barriers, redundancy and lessons from accidents.", "start": "decay"},
+    "s3": {"description": "Why nuclear power is efficient, clean and significant today.", "start": "efficient"},
+    "s4": {"description": "Learning the same ideas hands-on with the PWR Operator Trainer.", "start": "part2"}
+  },
+  "faces": {
+    "space-grotesk": {"family": "Space Grotesk", "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"},
+    "inter": {"family": "Inter", "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"}
+  },
+  "designSystems": []
+}

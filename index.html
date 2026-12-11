@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="An interactive pressurized water reactor simulator and learning tool: missions, a live P&amp;ID and 3D plant model, a thermodynamics lab, a Chernobyl 1986 replay and a reactor designer.">
+<meta name="description" content="An interactive pressurized water reactor simulator and learning tool: missions, a live P&amp;ID and 3D plant model, redundant safety trains, a thermodynamics lab, a Chernobyl 1986 replay and a reactor designer.">
 <title>PWR Operator Trainer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -662,6 +662,60 @@ details.lesson summary:focus-visible{outline:2px solid var(--accent);outline-off
 body.v3-lock{overflow:hidden}
 @media (max-width:700px){.v3-key{display:none}.v3-host,.v3-host.small{height:400px;min-height:0}.v3-help{font-size:10.5px}}
 
+/* ---------- redundancy board ---------- */
+.red-card .card-head{margin-bottom:4px}
+.red-sum{font-family:var(--f-mono);font-size:12.5px}
+.red-sum.ok{color:var(--good)} .red-sum.warn{color:var(--warn)}
+.red-intro{margin:0 0 10px;color:var(--ink-dim);font-size:13.5px;max-width:980px}
+.red-intro b{color:var(--ink)}
+.red-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.red-g{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.red-g.wide{grid-column:span 2}
+@media (max-width:720px){.red-g.wide{grid-column:auto}}
+.red-gh{display:flex;justify-content:space-between;gap:6px 8px;align-items:flex-start;flex-wrap:wrap}
+.red-gh b{display:block;font-family:var(--f-display);font-size:15px;letter-spacing:.05em;text-transform:uppercase}
+.red-gh .note{font-size:12px}
+.red-m{font-family:var(--f-mono);font-size:11px;padding:2px 7px;border-radius:10px;white-space:nowrap;border:1px solid var(--line-strong)}
+.red-m.ok{color:var(--good);border-color:rgba(87,201,139,.45)} .red-m.warn{color:var(--warn);border-color:rgba(242,180,64,.45)} .red-m.bad{color:var(--alarm);border-color:rgba(255,93,82,.55)}
+.red-units{display:flex;flex-wrap:wrap;gap:6px}
+.red-u{flex:1 1 96px;max-width:170px;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:7px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line-strong);border-left:4px solid var(--ink-faint);border-radius:6px;padding:6px 7px;color:var(--ink);cursor:pointer;font:inherit}
+.red-u:disabled{cursor:default;opacity:1}
+.red-u:not(:disabled):hover{background:var(--raised)}
+.red-u:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.red-ic{grid-row:1/4;width:28px;height:28px;fill:none;stroke:var(--ink-dim);stroke-width:1.6}
+.red-ic .f{fill:var(--ink-dim);stroke:none}
+.red-ul{font-family:var(--f-mono);font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.red-us{font-size:11px;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.red-st{font-family:var(--f-display);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim)}
+.red-u.st-run,.red-u.st-ok{border-left-color:var(--good)}
+.red-u.st-run .red-st,.red-u.st-ok .red-st{color:var(--good)}
+.red-u.st-run .red-ic,.red-u.st-ok .red-ic{stroke:var(--good)} .red-u.st-run .red-ic .f,.red-u.st-ok .red-ic .f{fill:var(--good)}
+.red-u.st-stby{border-left-color:var(--info)} .red-u.st-stby .red-st{color:var(--info)}
+.red-u.st-start,.red-u.st-byp,.red-u.st-nopwr,.red-u.st-nosteam,.red-u.st-open,.red-u.st-lift{border-left-color:var(--warn)}
+.red-u.st-start .red-st,.red-u.st-byp .red-st,.red-u.st-nopwr .red-st,.red-u.st-nosteam .red-st,.red-u.st-open .red-st,.red-u.st-lift .red-st{color:var(--warn)}
+.red-u.st-fail,.red-u.st-trip{border-left-color:var(--alarm);background:rgba(255,93,82,.08)}
+.red-u.st-fail .red-st,.red-u.st-trip .red-st{color:var(--alarm)} .red-u.st-fail .red-ic,.red-u.st-trip .red-ic{stroke:var(--alarm)} .red-u.st-fail .red-ic .f,.red-u.st-trip .red-ic .f{fill:var(--alarm)}
+.red-rule{margin:0;font-size:12.5px;color:var(--ink-dim);line-height:1.45}
+.red-note{margin:0;font-size:12.5px;color:var(--warn)}
+.red-diags{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px;margin-top:10px}
+@media (max-width:900px){.red-diags{grid-template-columns:minmax(0,1fr)}}
+.red-diags svg{width:100%;height:auto;background:var(--pid-bg);border:1px solid var(--line);border-radius:8px;display:block}
+.rd-h{font-family:var(--f-display);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;fill:var(--ink-dim)}
+.rd-t{font-family:var(--f-mono);font-size:11px;fill:var(--ink-dim)}
+.rd-tb{font-family:var(--f-mono);font-size:11px;fill:var(--ink)}
+.rd-w{fill:none;stroke:#3a4650;stroke-width:3;stroke-dasharray:5 4}
+.rd-w.live,.live .rd-w{stroke:var(--elec);stroke-dasharray:none}
+.rd-pyl{fill:none;stroke:var(--ink-faint);stroke-width:1.5} .live .rd-pyl{stroke:var(--elec)}
+.rd-g{fill:var(--panel);stroke:var(--ink-faint);stroke-width:2} .live .rd-g{stroke:var(--good)} .dead .rd-g{stroke:var(--alarm)}
+.rd-st{fill:none;stroke:#3a4650;stroke-width:3;stroke-dasharray:5 4} .rd-st.live{stroke:var(--steam);stroke-dasharray:none}
+.rd-ch{fill:var(--panel);stroke:var(--line-strong);stroke-width:1.5}
+.rd-lamp{fill:var(--good)} .trip .rd-lamp{fill:var(--alarm)} .byp .rd-lamp{fill:var(--warn)}
+.trip .rd-ch{stroke:var(--alarm)} .byp .rd-ch{stroke:var(--warn);stroke-dasharray:4 3}
+.rd-sig{fill:none;stroke:var(--signal);stroke-width:1.6;stroke-dasharray:4 3}
+.trip .rd-sig,.rd-sig.trip{stroke:var(--alarm);stroke-dasharray:none} .byp .rd-sig{opacity:.25}
+.rd-gate{fill:var(--panel);stroke:var(--signal);stroke-width:2} .rd-gate.trip{stroke:var(--alarm);fill:rgba(255,93,82,.12)}
+.rd-gt{font-family:var(--f-display);font-size:22px;font-weight:700;fill:var(--ink)}
+
 /* ---------- guided tour ---------- */
 #tour{position:fixed;inset:0;z-index:30;pointer-events:none}
 #tourHi{position:fixed;border:2px solid var(--accent);border-radius:8px;box-shadow:0 0 0 200vmax rgba(5,8,11,.7);transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease;pointer-events:none}
@@ -755,6 +809,15 @@ body.v3-lock{overflow:hidden}
       </section>
 
       <section class="readouts" id="readouts" aria-label="Plant readouts"></section>
+
+      <section class="card red-card" id="redCard">
+        <div class="card-head"><div class="eyebrow">Redundancy · every backup train, live</div><div class="row"><span class="red-sum" id="redSum"></span><button class="btn ghost" id="redRepair">Repair all</button><button class="btn ghost toggle" id="redToggle" aria-pressed="true">Hide</button></div></div>
+        <div id="redBody">
+          <p class="red-intro">A nuclear plant is built so that <b>any single failure</b> still leaves enough equipment to shut down and cool the core. Safety systems come in independent trains A and B, each able to do the whole job alone. <b>Click a unit to fail it, click again to repair it</b>, then watch the plant, the annunciators and the 3D model respond.</p>
+          <div class="red-grid" id="redGrid"></div>
+          <div class="red-diags"><svg id="redPower" viewBox="0 0 560 280" role="img" aria-label="Electrical one-line diagram: offsite lines, safety buses and diesel generators"></svg><svg id="redLogic" viewBox="0 0 440 280" role="img" aria-label="Reactor protection: two-out-of-four trip logic"></svg></div>
+        </div>
+      </section>
 
       <section class="card" id="thermoCard">
         <div class="card-head">
@@ -1695,7 +1758,8 @@ function freshState() {
     cw: true, Pc: 7,
     trip: false, tripCause: '', damage: 0, coreDamaged: false, dnbr: 2.4, scm: 20,
     bypassFlow: false, bypassOTdT: false, freeze: false,
-    lab: Object.assign({}, LAB_DESIGN), cyc: null, cycKey: '', Qcond: 0, cwRise: 0, Tcond: 35
+    lab: Object.assign({}, LAB_DESIGN), cyc: null, cycKey: '', Qcond: 0, cwRise: 0, Tcond: 35,
+    red: { lines: [true, true], edg: [true, true], hpi: [true, true], afw: [true, true, true], mfp: [true, true], ch: ['ok', 'ok', 'ok', 'ok'], lop: false, edgT: 0, offsite: true, edgRun: [false, false], busA: true, busB: true, acSafe: true, mfpRun: [true, true], afwRun: [false, false, false], hpiRun: [false, false] }
   };
 }
 
@@ -1750,6 +1814,21 @@ function step(s, dt) {
     s.fwPump = false; s.fwLocked = true; s.cw = false; s.siActive = false; s.siMode = 'off';
   }
   if (s.cwMax != null && s.lab.cwN > s.cwMax) s.lab.cwN = s.cwMax;   // tripped circulating-water pumps
+  // --- redundant power supplies: two offsite lines, two diesel generators, safety buses A and B
+  const R = s.red;
+  R.offsite = !s.sbo && R.lines.some(Boolean);
+  if (!R.offsite && !s.sbo) {          // loss of offsite power: the non-safety buses go dead
+    if (!R.lop) { R.lop = true; R.edgT = 0; if (!fr) { log('LOSS OF OFFSITE POWER: reactor coolant, feedwater and circulating-water pumps lost. Diesel generators starting.', 'alarm'); reactorTrip(s, 'Loss of offsite power (RCP bus undervoltage)'); } }
+    s.pumpOn = [false, false, false, false]; s.pumpLocked = [true, true, true, true];
+    s.fwPump = false; s.fwLocked = true; s.cw = false;
+    R.edgT += dt;
+  } else if (R.lop && R.offsite) {
+    R.lop = false; s.pumpLocked = [false, false, false, false]; s.fwLocked = false; s.cw = true;
+    log('Offsite power restored: restart the reactor coolant pumps and main feedwater', 'good');
+  }
+  R.edgRun = R.edg.map(ok => ok && !s.sbo && R.lop && R.edgT > 10);
+  R.busA = !s.sbo && (R.offsite || R.edgRun[0]); R.busB = !s.sbo && (R.offsite || R.edgRun[1]);
+  R.acSafe = R.busA || R.busB;
 
   // --- control rods & boron
   if (s.trip) s.rod = Math.max(0, s.rod - 50 * dt);
@@ -1862,9 +1941,11 @@ function step(s, dt) {
   const steamFrac = s.Sout / 3000;
   if (s.fwAuto) s.fvCmd = clamp((steamFrac + 0.02 * (50 - s.Ldisp)) / 1.2, 0, 1);
   s.fv += clamp(s.fvCmd - s.fv, -0.1 * dt, 0.1 * dt);
-  s.feedMain = s.fwPump ? s.fv * 1.2 : 0;
-  if (!fr && !s.afw && s.afwAuto && !s.afwFail && s.Ldisp < 25) { s.afw = true; log('AFW pump auto-started on low SG level', 'good'); }
-  s.afwFlow = s.afw ? 0.15 : 0;
+  R.mfpRun = R.mfp.map(ok => ok && s.fwPump && R.offsite);
+  s.feedMain = s.fwPump ? s.fv * 1.2 * R.mfpRun.filter(Boolean).length / 2 : 0;   // two pumps, each 60 % of full-power feed
+  if (!fr && !s.afw && s.afwAuto && !s.afwFail && (s.Ldisp < 25 || (R.lop && R.edgT > 12))) { s.afw = true; log(R.lop ? 'AFW pumps auto-started on loss of offsite power' : 'AFW pump auto-started on low SG level', 'good'); }
+  R.afwRun = [R.afw[0] && s.afw && R.busA, R.afw[1] && s.afw && R.busB, R.afw[2] && s.afw && s.Psg > 0.8];   // motor A, motor B, turbine-driven
+  s.afwFlow = R.afwRun.some(Boolean) ? 0.15 : 0;
   s.feed = s.feedMain + s.afwFlow;
   s.Lsg = clamp(s.Lsg + (s.feed - steamFrac) * 1.0 * dt, 0, 100);
   s.sFast += (steamFrac - s.sFast) * Math.min(1, dt / 2);
@@ -1877,7 +1958,7 @@ function step(s, dt) {
 
   // --- pressurizer, PORV, safety injection
   if (s.pzrAuto) { s.htr = clamp(0.25 + 3 * (15.5 - s.P), 0, 1); s.spray = clamp(4 * (s.P - 15.6), 0, 1); }
-  if (s.sbo) s.htr = 0;   // heaters need AC power
+  if (s.sbo || !R.acSafe) s.htr = 0;   // heaters need AC power
   const htrEff = s.Lp < 12 ? 0 : s.htr;
   const sprayEff = s.spray * (s.F > 0.2 ? 1 : 0); s.sprayEff = sprayEff;
   if (s.porvMode === 'auto') { if (s.P > 16.2) s.porvAutoOpen = true; else if (s.P < 16.0) s.porvAutoOpen = false; }
@@ -1887,7 +1968,8 @@ function step(s, dt) {
   const porvFlow = (s.porvActual && s.block) ? 1 : 0; s.porvFlow = porvFlow;
   s.svFlow = s.P > 17.2 ? clamp((s.P - 17.2) / 0.3, 0, 1) : 0;
   if (!fr && s.siMode === 'auto' && !s.siActive && s.P < 12.8) { s.siActive = true; log('SAFETY INJECTION actuated on low pressurizer pressure (12.8 MPa)', 'alarm'); }
-  s.siFlow = s.siActive ? clamp((17.5 - s.P) / 5, 0, 1) : 0;
+  R.hpiRun = [R.hpi[0] && s.siActive && R.busA, R.hpi[1] && s.siActive && R.busB];   // two trains, each 100 %
+  s.siFlow = R.hpiRun.some(Boolean) ? clamp((17.5 - s.P) / 5, 0, 1) : 0;
   if (s.siFlow > 0) { s.boron += 1.5 * s.siFlow * dt; s.boronTarget = Math.max(s.boronTarget, s.boron); }
   s.I = clamp(s.I + (-0.0012 * porvFlow * (s.P / 15.5) - 0.004 * s.svFlow + 0.0018 * s.siFlow) * dt, 0.5, 1.15);
   s.scm = tsat(s.P) - s.Thot;
@@ -1928,7 +2010,13 @@ function rpsCause(s) {
   if (s.coreDamaged) return 'Core damage';
   return null;
 }
-function rps(s) { if (s.trip) return; const c = rpsCause(s); if (c) reactorTrip(s, c); }
+function rps(s) {
+  if (s.trip) return;
+  const c = rpsCause(s), ch = s.red ? s.red.ch : ['ok', 'ok', 'ok', 'ok'];
+  // four channels, 2-out-of-4 voting: a channel failed tripped counts as a vote, a bypassed one never votes
+  const votes = ch.filter(x => x === 'trip').length + (c ? ch.filter(x => x === 'ok').length : 0);
+  if (votes >= 2) reactorTrip(s, c || 'Two protection channels in trip (2-out-of-4 logic)');
+}
 function reactorTrip(s, why) {
   if (s.trip) return;
   s.trip = true; s.tripCause = why; s.rodAuto = false; s.rodCmd = 0;
@@ -1973,6 +2061,10 @@ const COMP = {
   cst: { name: 'Condensate storage tank', tag: 'CST', sym: 'Storage tank.', role: 'Clean water supply for auxiliary feedwater.', live: s => [] },
   cwp: { name: 'Circulating water pumps', tag: 'CWP', sym: 'Centrifugal pump.', role: 'Move roughly 50 m³ of cooling water per second through the condenser tubes and up to the cooling tower.', live: s => [['Status', s.cw ? 'RUNNING' : 'STOPPED'], ['Condenser', s.Pc.toFixed(1) + ' kPa']] },
   tower: { name: 'Natural-draft cooling tower', tag: 'CT', sym: 'A hyperbolic shell. Warm water is sprayed inside and falls through rising air.', role: 'Rejects condenser heat to the air, mostly by evaporation. The plume is clean water vapor.', live: s => [['Heat to air', Math.round(Math.max(0, s.Sturb - s.MWe + s.Sdump)) + ' MW']] },
+  edg: { name: 'Emergency diesel generators', tag: 'EDG-A / EDG-B', sym: 'Not on the P&ID. In the 3D model: two separate buildings with exhaust stacks; on the Redundancy board: G circles feeding safety buses A and B.', role: 'Standby power for the two safety buses. If both offsite lines are lost they start in about 10 seconds and run the safety injection pumps, motor-driven auxiliary feed pumps and backup pressurizer heaters on their own bus. Either diesel alone can cool the core.',
+    live: s => [['EDG-A', s.red.edgRun[0] ? 'running' : !s.red.edg[0] || s.sbo ? 'failed' : s.red.lop ? 'starting' : 'standby'], ['EDG-B', s.red.edgRun[1] ? 'running' : !s.red.edg[1] || s.sbo ? 'failed' : s.red.lop ? 'starting' : 'standby'], ['Offsite power', s.red.offsite ? 'available' : 'LOST'], ['Safety bus A', s.red.busA ? 'energised' : 'dead'], ['Safety bus B', s.red.busB ? 'energised' : 'dead']] },
+  rps: { name: 'Reactor protection system', tag: 'RPS · channels I–IV', sym: 'Not on the P&ID. In the 3D model: four cabinets with lamps (green in service, red tripped, amber bypassed); on the Redundancy board: the 2-out-of-4 logic diagram.', role: 'Every trip parameter is measured by four independent channels. When two agree that a limit is crossed, the reactor trip breakers open and every control rod drops by gravity. One faulty channel can neither cause a false trip nor block a real one.',
+    live: s => [['Channels', s.red.ch.map((c, i) => ['I', 'II', 'III', 'IV'][i] + ': ' + (c === 'ok' ? 'in service' : c === 'trip' ? 'tripped' : 'bypassed')).join(' · ')], ['Trip signal', rpsCause(s) || 'none'], ['Reactor', s.trip ? 'tripped' : 'not tripped']] },
   'sys-primary': { name: 'Primary coolant loop', tag: 'RCS · system', sym: 'Thick red line: hot leg, from the reactor to the steam generator. Blue line: cold leg, back to the reactor through the coolant pumps. The short red line up to the pressurizer is the surge line.', role: 'A closed, pressurized water loop carrying 3000 MW from the core to the steam generator. About 18,000 kg/s circulate at 15.5 MPa.', live: s => [['T-hot', s.Thot.toFixed(1) + ' °C'], ['T-cold', s.Tcold.toFixed(1) + ' °C'], ['Tavg', s.Tavg.toFixed(1) + ' °C'], ['Flow', Math.round(s.F * 100) + ' %'], ['Pressure', s.P.toFixed(2) + ' MPa']] },
   'sys-steam': { name: 'Main steam system', tag: 'MS · system', sym: 'Grey lines carry steam from the steam generator to the turbine, the steam dumps and the relief valves. The wide grey duct is the turbine exhaust going down into the condenser.', role: 'Delivers about 1,400 kg/s of saturated steam at roughly 6.8 MPa to the turbine at full power.', live: s => [['Steam pressure', s.Psg.toFixed(2) + ' MPa'], ['Steam flow', Math.round(s.Sout / 30) + ' %'], ['To turbine', Math.round(s.Sturb) + ' MW'], ['Dumped', Math.round(s.Sdump) + ' MW']] },
   'sys-feed': { name: 'Condensate & feedwater system', tag: 'FW · system', sym: 'Teal lines: condensate from the hotwell through the condensate pump, feedwater heater and main feed pump to the steam generator. The thinner teal line is auxiliary feed from the storage tank.', role: 'Returns the condensed water to the steam generator, preheated by steam bled from the turbine.', live: s => [['Feed flow', Math.round(s.feed * 100) + ' %'], ['Feed temperature', s.cyc ? Math.round(s.cyc.Tfeed) + ' °C' : '—'], ['SG level', Math.round(s.Ldisp) + ' %']] },
@@ -2109,7 +2201,7 @@ function buildPID() {
   for (let k = 0; k < 4; k++) { const xl = 420 + k * 6, xr = 480 - k * 6, r = (xr - xl) / 2, top = 262 + k * 12; sg += `<path class="tube" d="M${xl},480 V${top + r} A${r},${r} 0 0 1 ${xr},${top + r} V480"/>`; }
   sg += `<path class="sym" d="${SG_D}" style="fill:none"/><path class="sym" d="M410,480 A40,32 0 0 0 490,480 Z"/><path class="stem" d="M450,480 V512 M410,480 H490"/>
     <path class="stem" fill="none" d="M410,138 l10,7 l10,-7 l10,7 l10,-7 l10,7 l10,-7 l10,7 l10,-7"/>
-    <text class="lbl" x="450" y="166" text-anchor="middle">Steam gen.</text></g>`;
+    <text class="lbl" x="450" y="166" text-anchor="middle">Steam gen. ×4</text></g>`;
   o.push(sg);
 
   // Valves & components on primary side
@@ -2119,7 +2211,7 @@ function buildPID() {
   o.push(compOpen('prt', 'Pressurizer relief tank') + `<rect class="hit" x="392" y="22" width="96" height="36"/><rect class="sym" x="395" y="27" width="90" height="26" rx="13"/><text class="lbl-s" x="440" y="44" text-anchor="middle">PRT</text></g>`);
   o.push(pumpSym(330, 600, 'rcp', 'left', 'RCP ×4', 'Reactor coolant pumps', 34));
   o.push(pumpSym(270, 705, 'hpi', 'right', '', 'High-pressure injection pump'));
-  o.push(`<text class="lbl-s" x="270" y="684" text-anchor="middle">HPI</text>`);
+  o.push(`<text class="lbl-s" x="270" y="684" text-anchor="middle">HPI ×2</text>`);
   o.push(compOpen('chk', 'Check valve') + `<rect class="hit" x="366" y="636" width="28" height="30"/><path class="stem" d="M372,643 H388"/><path class="vbody" d="M373,658 L387,658 L380,645 Z"/></g>`);
   o.push(compOpen('rwst', 'Refueling water storage tank') + `<rect class="hit" x="86" y="684" width="88" height="42"/><rect class="sym" x="90" y="688" width="80" height="34" rx="6"/><text class="lbl-s" x="130" y="710" text-anchor="middle">RWST</text></g>`);
 
@@ -2148,11 +2240,11 @@ function buildPID() {
     <text class="lbl" x="812" y="282">Condenser</text></g>`);
   o.push(pumpSym(850, 560, 'cp', 'left', 'CP', 'Condensate pump'));
   o.push(compOpen('fwh', 'Feedwater heater') + `<circle class="hit" cx="790" cy="560" r="24"/><circle class="sym" cx="790" cy="560" r="15"/><path class="stem" fill="none" d="M775,560 l5,-8 l5,16 l5,-16 l5,16 l5,-16 l5,8"/><text class="lbl" x="790" y="592" text-anchor="middle">FWH</text></g>`);
-  o.push(pumpSym(725, 560, 'mfp', 'left', 'MFP', 'Main feedwater pump'));
+  o.push(pumpSym(725, 560, 'mfp', 'left', 'MFP ×2', 'Main feedwater pump'));
   o.push(valveSym(665, 560, 'fcv', { act: 'dia', label: 'FCV', lx: 665, ly: 584, name: 'Feedwater control valve' }));
-  o.push(pumpSym(760, 640, 'afw', 'left', 'AFW', 'Auxiliary feedwater pump'));
+  o.push(pumpSym(760, 640, 'afw', 'left', 'AFW ×3', 'Auxiliary feedwater pump'));
   o.push(compOpen('cst', 'Condensate storage tank') + `<rect class="hit" x="911" y="608" width="58" height="58"/><rect class="sym" x="915" y="612" width="50" height="50" rx="4"/><text class="lbl-s" x="940" y="642" text-anchor="middle">CST</text></g>`);
-  o.push(pumpSym(1070, 600, 'cwp', 'left', 'CW pump', 'Circulating water pumps'));
+  o.push(pumpSym(1070, 600, 'cwp', 'left', 'CW pumps ×3', 'Circulating water pumps'));
   o.push(compOpen('tower', 'Cooling tower') + `<rect class="hit" x="1066" y="372" width="146" height="178"/><path class="sym" d="${TOWER_D}"/>
     <path class="stem" d="M1066,545 H1214"/><path class="ctube" d="M1095,470 H1185" stroke-dasharray="3 5"/>
     <text class="lbl" x="1140" y="508" text-anchor="middle">Cooling</text><text class="lbl" x="1140" y="524" text-anchor="middle">tower</text></g>`);
@@ -2479,6 +2571,31 @@ const MISSIONS = [
       <p><b>Fukushima.</b> In 2011 the tsunami caused exactly this kind of station blackout, and the batteries that ran the steam-driven cooling systems eventually ran out. Since then plants keep portable pumps and generators (FLEX) on site, and newer designs such as the AP1000 cool themselves passively for 72 hours.</p>`,
     debrief: 'With no AC power at all, you kept water in the steam generator and let natural circulation carry decay heat out.' },
 
+  { id: 'm14', title: 'Single Failure', chips: ['Redundancy', 'Loss of power', 'Fault'], speed: 1,
+    blurb: 'The grid drops and a diesel generator fails to start. Prove the backup train works.',
+    brief: 'Plants are designed so that any single failure still leaves enough equipment to cool the core. Today you test it: both offsite lines will be lost, and diesel generator A will fail to start. Open the Redundancy board below the readouts to see which trains survive, then cool the plant with what is left.',
+    setup: () => plantAt(1, 80),
+    events: [
+      { t: 20, msg: 'LOSS OF OFFSITE POWER on both lines. Diesel generator A FAILED TO START. Diesel B is starting.', run: s => { s.red.lines = [false, false]; s.red.edg[0] = false; } },
+      { t: 360, msg: 'The grid operator has re-energised offsite line 1. Restart reactor coolant pumps.', run: s => { s.red.lines[0] = true; } }
+    ],
+    objectives: [
+      { id: 'edg', text: 'Diesel generator B running and powering safety bus B', check: (s, m) => m.t > 20 && s.red.edgRun[1] },
+      { id: 'afw', text: 'Auxiliary feedwater flowing, from motor pump B or the steam-driven pump', check: (s, m) => m.t > 20 && s.afwFlow > 0 },
+      { id: 'nc', text: 'Natural circulation: Tavg below 305 °C and steady', hold: 45, check: (s, m) => m.t > 40 && s.Tavg < 305 && Math.abs(s.dTavg) < 0.03 },
+      { id: 'rcp', text: 'When the grid returns, restart at least two reactor coolant pumps', check: (s, m) => m.t > 360 && s.pumpOn.filter(Boolean).length >= 2 },
+      { id: 'r-dry', kind: 'rule', text: 'Never let the steam generators boil dry (level below 10%)', check: s => s.Ldisp < 10 },
+      { id: 'r-dmg', kind: 'rule', text: 'No fuel damage', check: s => s.damage > 0.02 }
+    ],
+    hud: s => `Offsite ${s.red.offsite ? 'available' : 'LOST'}  ·  EDG-A ${s.red.edgRun[0] ? 'running' : s.red.edg[0] ? 'standby' : 'FAILED'}  ·  EDG-B ${s.red.edgRun[1] ? 'running' : s.red.lop ? 'starting' : 'standby'}  ·  AFW ${s.red.afwRun.filter(Boolean).length} of 3  ·  SG level ${Math.round(s.Ldisp)}%  ·  Tavg ${s.Tavg.toFixed(1)} °C`,
+    hints: ['Look at the Redundancy board: safety bus A is dead because its diesel failed, but bus B has power from diesel B. Everything on bus B still works.',
+      'Auxiliary feedwater starts by itself on loss of offsite power. Motor pump A has no power, but motor pump B (on diesel B) and the steam-driven pump both run. If it did not start, press Aux FW pump on the Feedwater panel.',
+      'With every reactor coolant pump stopped, natural circulation carries the decay heat. Keep the steam generators fed and wait. Use 5× to reach T+6:00, then restart two RCPs with the buttons on the control panel or on the Redundancy board.'],
+    lesson: `<p><b>The single-failure criterion.</b> Safety systems are built as two or more complete, independent trains, each able to do the whole job alone, separated by walls, cables and power supplies. Any one component can fail, even during an accident, and the plant can still be shut down and cooled.</p>
+      <p><b>Diversity as well as redundancy.</b> Two identical pumps can fail for the same reason, such as losing AC power. That is why one auxiliary feed pump is driven by a steam turbine instead of a motor: a different design that does not share the weakness.</p>
+      <p><b>Voting logic.</b> Protection channels use 2-out-of-4 voting, so one bad sensor neither trips the plant falsely nor stops a real trip. Try failing channels on the Redundancy board to see it.</p>`,
+    debrief: 'With one diesel generator failed, the other safety train carried the plant: auxiliary feedwater and natural circulation removed decay heat until the grid came back.' },
+
   { id: 'free', title: 'Free Play', chips: ['Sandbox'], speed: 1, sandbox: true,
     blurb: 'Full power, every system in automatic, nothing scored.',
     brief: 'Full power with every system in automatic. Try anything: trip a coolant pump, stop circulating water, pull rods, dilute boron. Use Missions to return to training.',
@@ -2636,7 +2753,8 @@ const ANN = [
   ['SG LEVEL HIGH', s => s.Ldisp > 75, 0], ['RCS FLOW LOW', s => s.F < 0.92, 1], ['MAIN FW PUMP OFF', s => !s.fwPump && (s.n > 0.05 || s.fwLocked), 0],
   ['COND VACUUM LOW', s => s.Pc > 15, 0], ['DNBR LOW', s => s.dnbr < 1.6, 1], ['SUBCOOLING LOW', s => s.scm < 15, 1],
   ['SAFETY INJECTION', s => s.siActive, 1], ['TURBINE OVERSPEED', s => s.rpm > 3780, 1], ['FUEL DAMAGE', s => s.damage > 0.02, 1],
-  ['SG RELIEF VALVE OPEN', s => s.Srel > 1, 0], ['ROD CONTROL FAILURE', s => !!s.rodFault, 1], ['LOSS OF OFFSITE POWER', s => !!s.sbo, 1]
+  ['SG RELIEF VALVE OPEN', s => s.Srel > 1, 0], ['ROD CONTROL FAILURE', s => !!s.rodFault, 1], ['LOSS OF OFFSITE POWER', s => !!s.sbo || s.red.lop, 1],
+  ['DIESEL GEN RUNNING', s => s.red.edgRun.some(Boolean), 0], ['PROT CHANNEL TRIP / BYPASS', s => s.red.ch.some(c => c !== 'ok'), 1], ['SAFETY TRAIN INOPERABLE', s => [...s.red.hpi, ...s.red.afw, ...s.red.edg].some(x => !x), 0]
 ];
 const ANN_STATE = ANN.map(() => ({ on: false, acked: false }));
 function buildAnn() { $('annGrid').innerHTML = ANN.map((a, i) => `<div class="ann" id="an${i}">${a[0]}</div>`).join(''); }
@@ -2943,6 +3061,7 @@ function updateUI() {
   READ.forEach((r, i) => { $('rv' + i).textContent = r[2](s); $('ro' + i).className = 'ro ' + r[3](s); });
   for (const id in INST) { const el = $('val-' + id); if (el) el.textContent = INST[id].get(s); }
   updateAnn();
+  updateRed();
   updateInspectorLive();
   // mission
   if (M.def.hud) $('mHud').textContent = M.def.hud(s, M); else $('mHud').textContent = '';
@@ -5600,8 +5719,11 @@ function setPidView(v) {
 }
 function sim3Build(V) {
   const T = THREE, W = V.root, m = {}, P = [], tip = id => () => `<b>${(COMP[id] || {}).name || id}</b><span>Click to inspect</span>`;
-  const part = (key, obj) => { W.add(obj); V.pick(obj, key, tip(key)); return obj; };
-  const pipe = (key, fk, pts, o) => { const p = pipe3(W, pts, o); p.fk = fk; P.push(p); V.pick(p.g, key, tip(key)); return p; };
+  const part = (key, obj, t) => { W.add(obj); V.pick(obj, key, t || tip(key)); return obj; };
+  const pipe = (key, fk, pts, o) => { const p = pipe3(W, pts, o); p.fk = fk; P.push(p); V.pick(p.g, key, o.tip || tip(key)); return p; };
+  const deg = a => a * Math.PI / 180, pol = (r, a, y) => [r * Math.cos(deg(a)), y, r * Math.sin(deg(a))];
+  const lampMat = () => new T.MeshBasicMaterial({ color: C3.grey });
+  const lamp = (parent, x, y, z, r) => { const l = new T.Mesh(new T.SphereGeometry(r || 0.35, 12, 8), lampMat()); l.position.set(x, y, z); l.userData.noHi = true; parent.add(l); return l.material; };
 
   // --- containment building (see-through) ---
   const cMat = glass3(0x9aa6b0, 0.13), cG = contain3(W, 0, 0, 18, 26, cMat);
@@ -5609,103 +5731,115 @@ function sim3Build(V) {
   cEdge.position.y = 13; cG.add(cEdge);
   W.add(box3(34, 0.6, 34, m3(0x2a333b, { roughness: 1, metalness: 0 }), 0, 0.3, 0));
 
-  // --- reactor vessel, core, control rods ---
-  const rpv = grp3(-8, 0, 0);
+  // --- reactor vessel, core, control rods (centre of the containment) ---
+  const rpv = grp3(0, 0, 0);
   rpv.add(at3(capsule3(2.4, 10, glass3(0xaab7c2, 0.26)), 0, 8, 0));
   rpv.add(mesh3(new T.CylinderGeometry(2.75, 2.75, 0.5, 32), m3(C3.steel), 0, 12.9, 0));
-  for (const [dx, dz] of [[0, 2.4], [0, -2.4], [2.4, 0], [-2.4, 0]]) rpv.add(mesh3(new T.CylinderGeometry(0.4, 0.5, 4, 10), m3(0x55636f), dx * 0.9, 2, dz * 0.9));
-  // fuel assemblies (instanced), coloured by fuel temperature, glowing blue with power (Cherenkov light)
+  for (const a of [0, 90, 180, 270]) { const p = pol(2.2, a + 20, 2); rpv.add(mesh3(new T.CylinderGeometry(0.4, 0.5, 4, 10), m3(0x55636f), p[0], 2, p[2])); }
   const fuelMat = m3(0x6b7a86, { metalness: 0.2, roughness: 0.45, emissive: 0x000000 }), fa = [], asz = 0.5;
   for (let i = -3; i <= 3; i++) for (let k = -3; k <= 3; k++) if (Math.hypot(i, k) <= 3.3) fa.push([i * (asz + 0.06), k * (asz + 0.06)]);
   const fuel = new T.InstancedMesh(new T.BoxGeometry(asz, 4.2, asz), fuelMat, fa.length), D = new T.Object3D();
   fa.forEach(([x, z], i) => { D.position.set(x, 6.4, z); D.updateMatrix(); fuel.setMatrixAt(i, D.matrix); });
   fuel.userData.noHi = true; rpv.add(fuel);
   const glow = new T.PointLight(0x4fa8ff, 0, 16, 2); glow.position.set(0, 6.6, 0); rpv.add(glow);
-  rpv.add(mesh3(new T.CylinderGeometry(2.05, 2.05, 5, 32, 1, true), glass3(0x6c7a86, 0.25), 0, 6.4, 0));   // core barrel
+  rpv.add(mesh3(new T.CylinderGeometry(2.05, 2.05, 5, 32, 1, true), glass3(0x6c7a86, 0.25), 0, 6.4, 0));
   const rods = grp3(0, 0, 0), rodMat = m3(0x2b3238, { metalness: 0.6 });
   for (let i = -1; i <= 1; i++) for (let k = -1; k <= 1; k++) {
     const x = i * 1.12, z = k * 1.12;
-    rods.add(mesh3(new T.CylinderGeometry(0.12, 0.12, 4.4, 8), rodMat, x, 2.2, z));          // absorber
-    rods.add(mesh3(new T.CylinderGeometry(0.05, 0.05, 8, 6), m3(0x8b99a5), x, 8.4, z));        // drive shaft
-    rpv.add(mesh3(new T.CylinderGeometry(0.2, 0.2, 3.2, 10), m3(0x4c5a66), x, 15.2, z));       // drive mechanism housing
+    rods.add(mesh3(new T.CylinderGeometry(0.12, 0.12, 4.4, 8), rodMat, x, 2.2, z));
+    rods.add(mesh3(new T.CylinderGeometry(0.05, 0.05, 8, 6), m3(0x8b99a5), x, 8.4, z));
+    rpv.add(mesh3(new T.CylinderGeometry(0.2, 0.2, 3.2, 10), m3(0x4c5a66), x, 15.2, z));
   }
-  rpv.add(rods);
-  part('rpv', rpv); m.rods = rods; m.fuelMat = fuelMat; m.glow = glow;
+  rpv.add(rods); part('rpv', rpv); m.rods = rods; m.fuelMat = fuelMat; m.glow = glow;
 
-  // --- steam generator: shell, U-tubes, water level ---
-  const sg = grp3(6.6, 0, 0), sgShell = glass3(0xaab7c2, 0.22);
-  sg.add(mesh3(new T.SphereGeometry(1.8, 28, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), m3(0x7f8d99), 0, 12.5, 0));
-  sg.add(mesh3(new T.CylinderGeometry(1.8, 1.8, 13.5, 32, 1, true), sgShell, 0, 19.25, 0));
-  sg.add(mesh3(new T.CylinderGeometry(2.5, 1.8, 2, 32, 1, true), sgShell, 0, 27, 0));
-  sg.add(mesh3(new T.CylinderGeometry(2.5, 2.5, 5, 32, 1, true), sgShell, 0, 30.5, 0));
-  sg.add(mesh3(new T.SphereGeometry(2.5, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2), sgShell, 0, 33, 0));
-  sg.add(mesh3(new T.CylinderGeometry(1.85, 1.85, 0.3, 32), m3(0x6c7a86), 0, 12.6, 0));      // tube sheet
-  for (let k = 0; k < 4; k++) {
-    const rr = 0.45 + k * 0.32, top = 21.5 + k * 0.32;
-    const hot = new T.Color(C3.hot).lerp(new T.Color(C3.cold), 0.15), cold = new T.Color(C3.cold).lerp(new T.Color(C3.hot), 0.15);
-    sg.add(mesh3(new T.CylinderGeometry(0.06, 0.06, top - 12.7, 6), m3(hot), -rr, (top + 12.7) / 2, 0));
-    sg.add(mesh3(new T.CylinderGeometry(0.06, 0.06, top - 12.7, 6), m3(cold), rr, (top + 12.7) / 2, 0));
-    const u = mesh3(new T.TorusGeometry(rr, 0.06, 6, 20, Math.PI), m3(0xb0805e), 0, top, 0); sg.add(u);
-  }
-  const sgW = mesh3(new T.CylinderGeometry(1.72, 1.72, 1, 32), m3(C3.water, { transparent: true, opacity: 0.45, depthWrite: false, roughness: 0.15 }), 0, 13, 0);
-  sgW.userData.noHi = true; sg.add(sgW); m.sgW = sgW;
-  part('sg', sg);
+  // --- four coolant loops: each a steam generator, a pump, a hot leg and a cold leg ---
+  const LOOPS = [-45, 45, 135, 225]; m.loops = []; m.sgW = [];
+  LOOPS.forEach((a, i) => {
+    const L = 'ABCD'[i], sgp = pol(9, a, 0), pa = a - 35, pp = pol(6, pa, 0);
+    const sg = grp3(sgp[0], 0, sgp[2]), sgShell = glass3(0xaab7c2, 0.22);
+    sg.add(mesh3(new T.SphereGeometry(1.8, 28, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), m3(0x7f8d99), 0, 12.5, 0));
+    sg.add(mesh3(new T.CylinderGeometry(1.8, 1.8, 13.5, 32, 1, true), sgShell, 0, 19.25, 0));
+    sg.add(mesh3(new T.CylinderGeometry(2.5, 1.8, 2, 32, 1, true), sgShell, 0, 27, 0));
+    sg.add(mesh3(new T.CylinderGeometry(2.5, 2.5, 5, 32, 1, true), sgShell, 0, 30.5, 0));
+    sg.add(mesh3(new T.SphereGeometry(2.5, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2), sgShell, 0, 33, 0));
+    sg.add(mesh3(new T.CylinderGeometry(1.85, 1.85, 0.3, 32), m3(0x6c7a86), 0, 12.6, 0));
+    for (let k = 0; k < 3; k++) { const rr = 0.5 + k * 0.4, top = 21.5 + k * 0.4, u = mesh3(new T.TorusGeometry(rr, 0.07, 6, 20, Math.PI), m3(0xb0805e), 0, top, 0); u.rotation.y = -deg(a) + Math.PI / 2; sg.add(u); }
+    const w = mesh3(new T.CylinderGeometry(1.72, 1.72, 1, 32), m3(C3.water, { transparent: true, opacity: 0.45, depthWrite: false, roughness: 0.15 }), 0, 13, 0);
+    w.userData.noHi = true; sg.add(w); m.sgW.push(w);
+    for (const [dx, dz] of [[1.2, 1.2], [-1.2, 1.2], [1.2, -1.2], [-1.2, -1.2]]) sg.add(mesh3(new T.CylinderGeometry(0.15, 0.2, 10.7, 6), m3(0x55636f), dx, 5.35, dz));
+    part('sg', sg, () => `<b>Steam generator ${L}</b><span>Loop ${i + 1} of 4 · click to inspect</span>`);
+    const pump = pump3(W, pp[0], 11, pp[2], 1.5); V.pick(pump.g, 'rcp', () => `<b>Reactor coolant pump RCP-${L}</b><span>Loop ${i + 1} of 4 · ${S.pumpOn[i] ? 'running' : 'stopped'}</span>`);
+    W.add(mesh3(new T.CylinderGeometry(0.4, 0.5, 10, 8), m3(0x55636f), pp[0], 5, pp[2]));
+    const lt = lamp(W, pp[0] + 0.9, 13.2, pp[2] + 0.9, 0.3);
+    const lp = { pump, lamp: lt, pipes: [] };
+    const tipL = () => `<b>Loop ${i + 1} (${L})</b><span>Reactor coolant · pump ${S.pumpOn[i] ? 'running' : 'stopped'}</span>`;
+    lp.pipes.push(pipe('sys-primary', 'loop' + i, [pol(2.2, a, 11.6), pol(7.6, a, 11.6)], { r: 0.55, color: C3.hot, speed: 8, tip: tipL }));
+    lp.pipes.push(pipe('sys-primary', 'loop' + i, [pol(9, a, 11), pol(9, a, 7.6), [pp[0], 7.6, pp[2]], [pp[0], 10, pp[2]]], { r: 0.5, color: C3.cold, speed: 8, tip: tipL }));
+    lp.pipes.push(pipe('sys-primary', 'loop' + i, [pol(5.0, pa, 11), pol(2.2, pa, 11)], { r: 0.5, color: C3.cold, speed: 8, tip: tipL }));
+    m.loops.push(lp);
+    V.label(new T.Vector3(sgp[0], 37.5, sgp[2]), `<b>${L}</b>`, 'v3-small').minor = true;
+  });
 
-  // --- pressurizer: water level, heaters, spray ---
-  const pz = grp3(-1, 0, 6);
+  // --- pressurizer (on loop B's hot leg), spray, two PORVs, three safety valves ---
+  const pz = grp3(0, 0, 11);
   pz.add(at3(capsule3(1.2, 10, glass3(0xaab7c2, 0.26)), 0, 18, 0));
   for (const dx of [-0.8, 0.8]) pz.add(mesh3(new T.CylinderGeometry(0.15, 0.2, 11.6, 8), m3(0x55636f), dx, 5.8, 0));
   const pzW = mesh3(new T.CylinderGeometry(1.12, 1.12, 1, 28), m3(C3.water, { transparent: true, opacity: 0.5, depthWrite: false }), 0, 14, 0); pzW.userData.noHi = true; pz.add(pzW);
   const htrMat = m3(0x5e6d79, { emissive: 0x000000 }), htr = mesh3(new T.CylinderGeometry(0.8, 0.8, 0.5, 20), htrMat, 0, 13.4, 0); htr.userData.noHi = true; pz.add(htr);
   part('pzr', pz); m.pzW = pzW; m.htrMat = htrMat;
+  pipe('sys-primary', 'surge', [[0, 12.8, 11], [0, 11.6, 11], pol(4.5, 45, 11.6)], { r: 0.22, color: C3.hot, bend: 0.5 });
+  const sp0 = pol(4, 10, 11);
+  pipe('spray', 'spray', [sp0, [sp0[0], 26.5, sp0[2]], [0, 26.5, sp0[2]], [0, 26.5, 10.4], [0, 23.9, 10.4]], { r: 0.16, color: C3.cold, bend: 0.6 });
+  m.vSpray = valve3(W, sp0[0], 19, sp0[2], 'y', 0.35, 'dome'); V.pick(m.vSpray.g, 'spray', tip('spray'));
+  pipe('porv', 'porv', [[0, 23.9, 11.4], [0, 27.5, 11.4], [0, 27.5, 15], [0, 4, 15]], { r: 0.16, color: C3.steam, bend: 0.6 });
+  pipe('porv', 'porv', [[0, 27.5, 12], [1.5, 27.5, 12], [1.5, 27.5, 14.4], [0, 27.5, 14.4]], { r: 0.14, color: C3.steam, bend: 0.4 });
+  m.vBlock = [valve3(W, 0, 27.5, 12.8, 'z', 0.3, 'wheel'), valve3(W, 1.5, 27.5, 12.8, 'z', 0.3, 'wheel')];
+  m.vPorv = [valve3(W, 0, 27.5, 13.7, 'z', 0.3, 'dome'), valve3(W, 1.5, 27.5, 13.7, 'z', 0.3, 'dome')];
+  m.vBlock.forEach(v => V.pick(v.g, 'block', tip('block'))); m.vPorv.forEach(v => V.pick(v.g, 'porv', tip('porv')));
+  m.psv = [-0.7, 0, 0.7].map(dx => { W.add(mesh3(new T.CylinderGeometry(0.1, 0.1, 2.2, 6), m3(0x8b99a5), dx, 25.0, 10.6)); const v = valve3(W, dx, 26.4, 10.6, 'y', 0.22, 'spring'); V.pick(v.g, 'porv', () => '<b>Pressurizer safety valve</b><span>One of three · spring-loaded, lifts at 17.2 MPa with no power</span>'); return v; });
+  const prt = grp3(0, 2.2, 15); const prtB = capsule3(1.3, 4, m3(0x7f8d99)); prtB.rotation.z = Math.PI / 2; prt.add(prtB); part('prt', prt);
 
-  // --- reactor coolant pump ---
-  const rcp = pump3(W, 1.5, 11, -5, 1.5); V.pick(rcp.g, 'rcp', tip('rcp')); m.rcp = rcp;
-  W.add(mesh3(new T.CylinderGeometry(0.4, 0.5, 10, 8), m3(0x55636f), 1.5, 5, -5));
-
-  // --- primary piping ---
-  m.hot = pipe('sys-primary', 'rcs', [[-5.8, 11.6, 0], [5.2, 11.6, 0]], { r: 0.55, color: C3.hot, speed: 8 });
-  m.xo = pipe('sys-primary', 'rcs', [[6.6, 11, -0.6], [6.6, 7.6, -0.6], [6.6, 7.6, -5], [1.5, 7.6, -5], [1.5, 10, -5]], { r: 0.55, color: C3.cold, speed: 8 });
-  m.cold = pipe('sys-primary', 'rcs', [[0.4, 11, -5], [-8, 11, -5], [-8, 11, -2.2]], { r: 0.55, color: C3.cold, speed: 8 });
-  pipe('sys-primary', 'surge', [[-1, 12.8, 6], [-1, 11.6, 6], [-1, 11.6, 0.3]], { r: 0.22, color: C3.hot, bend: 0.5 });
-  pipe('spray', 'spray', [[-3, 11, -5], [-3, 26, -5], [-3, 26, 6], [-1.4, 26, 6], [-1, 24.6, 6]], { r: 0.16, color: C3.cold, bend: 0.6 });
-  m.vSpray = valve3(W, -3, 19, -5, 'y', 0.35, 'dome'); V.pick(m.vSpray.g, 'spray', tip('spray'));
-  pipe('porv', 'porv', [[-1, 24.8, 6], [-1, 27.5, 6], [-1, 27.5, 12], [-1, 3.5, 12]], { r: 0.16, color: C3.steam, bend: 0.6 });
-  m.vBlock = valve3(W, -1, 27.5, 8.2, 'z', 0.35, 'wheel'); V.pick(m.vBlock.g, 'block', tip('block'));
-  m.vPorv = valve3(W, -1, 27.5, 10, 'z', 0.35, 'dome'); V.pick(m.vPorv.g, 'porv', tip('porv'));
-  const prt = grp3(-1, 2.2, 12); const prtB = capsule3(1.3, 4, m3(0x7f8d99)); prtB.rotation.x = Math.PI / 2; prt.add(prtB); part('prt', prt);
-
-  // --- emergency core cooling: RWST, HPI pump, check valve ---
+  // --- emergency core cooling: RWST and two HPI trains ---
   const rw = grp3(-27, 0, 14);
   rw.add(mesh3(new T.CylinderGeometry(3.6, 3.6, 13, 32), m3(0xb8c2ca, { roughness: 0.7 }), 0, 6.5, 0));
   rw.add(mesh3(new T.ConeGeometry(3.7, 1, 32), m3(0x8b99a5), 0, 13.5, 0)); part('rwst', rw);
-  const hpi = pump3(W, -21, 0.9, 9, 1, 0x8a74c0); V.pick(hpi.g, 'hpi', tip('hpi')); m.hpi = hpi;
-  pipe('hpi', 'si', [[-24, 0.9, 12], [-24, 0.9, 9], [-21.9, 0.9, 9]], { r: 0.2, color: C3.si, bend: 0.6 });
-  pipe('hpi', 'si', [[-20.1, 0.9, 9], [-12.5, 0.9, 9], [-12.5, 0.9, -5], [-12.5, 11, -5], [-8.6, 11, -5]], { r: 0.2, color: C3.si, bend: 0.8 });
-  m.vChk = valve3(W, -12.5, 6, -5, 'y', 0.35, 'none'); V.pick(m.vChk.g, 'chk', tip('chk'));
+  m.hpi = [8, 11].map((z, i) => {
+    const p = pump3(W, -21, 0.9, z, 1, 0x8a74c0); V.pick(p.g, 'hpi', () => `<b>Safety injection train ${'AB'[i]}</b><span>HPI pump on safety bus ${'AB'[i]} · one of two, each 100 %</span>`);
+    p.lamp = lamp(W, -20.2, 2.3, z + 0.7, 0.28);
+    p.pipes = [pipe('hpi', 'hpi' + i, [[-23.5, 0.9, 14], [-23.5, 0.9, z], [-21.9, 0.9, z]], { r: 0.2, color: C3.si, bend: 0.5 }), pipe('hpi', 'hpi' + i, [[-20.1, 0.9, z], [-16, 0.9, z], [-16, 0.9, 8]], { r: 0.2, color: C3.si, bend: 0.5 })];
+    return p;
+  });
+  m.siHdr = pipe('hpi', 'si', [[-16, 0.9, 8], [-16, 11, 8], [-16, 11, 3.94], [-0.69, 11, 3.94]], { r: 0.22, color: C3.si, bend: 0.8 });
+  m.vChk = valve3(W, -16, 6, 8, 'y', 0.35, 'none'); V.pick(m.vChk.g, 'chk', tip('chk'));
 
-  // --- main steam: SG → MSIV → TCV → turbine, with relief valves and the steam dump ---
-  m.ms = pipe('sys-steam', 'steam', [[9.1, 31, 0], [27, 31, 0], [27, 12.6, 0], [29.8, 12.6, 0]], { r: 0.45, color: C3.steam, speed: 12 });
-  pipe('relief', 'rel', [[20, 31, 0], [20, 37, 0]], { r: 0.3, color: C3.steam, speed: 12 });
-  W.add(mesh3(new T.CylinderGeometry(0.5, 0.35, 2, 12), m3(0x55636f), 20, 38, 0));
-  m.vRel = valve3(W, 20, 34, 0, 'y', 0.42, 'spring'); V.pick(m.vRel.g, 'relief', tip('relief'));
-  m.vMsiv = valve3(W, 23.5, 31, 0, 'x', 0.55, 'dome'); V.pick(m.vMsiv.g, 'msiv', tip('msiv'));
+  // --- four main steam lines → MSIVs → header → turbine; five safety valves per line ---
+  m.steam = []; m.mssv = []; m.relPl = [];
+  LOOPS.forEach((a, i) => {
+    const s = pol(9, a, 31), zl = i < 2 ? s[2] : (s[2] > 0 ? 10.5 : -10.5);
+    const pts = i < 2 ? [s, [24, 31, zl]] : [s, [s[0], 31, zl], [24, 31, zl]];
+    m.steam.push(pipe('sys-steam', 'steam', pts, { r: 0.42, color: C3.steam, speed: 12, tip: () => `<b>Main steam line ${i + 1}</b><span>From steam generator ${'ABCD'[i]}</span>` }));
+    const v = valve3(W, 20.5, 31, zl, 'x', 0.5, 'dome'); V.pick(v.g, 'msiv', () => `<b>Main steam isolation valve ${'ABCD'[i]}</b><span>One per steam line · click to inspect</span>`); m['msiv' + i] = v;
+    for (const dx of [17.4, 18.4]) { W.add(mesh3(new T.CylinderGeometry(0.1, 0.1, 1.6, 6), m3(0x8b99a5), dx, 31.9, zl)); const sv = valve3(W, dx, 33, zl, 'y', 0.25, 'spring'); V.pick(sv.g, 'relief', () => '<b>Main steam safety valves</b><span>Five per steam line in a real plant (two drawn here)</span>'); m.mssv.push(sv); }
+    m.relPl.push({ pl: plume3(W, 5), x: 17.9, z: zl });
+  });
+  pipe('sys-steam', 'turb', [[24, 31, -10.5], [24, 31, 10.5]], { r: 0.6, color: C3.steam, speed: 10, bend: 0.2 });
+  m.ms = pipe('sys-steam', 'turb', [[24, 31, 0], [27, 31, 0], [27, 12.6, 0], [29.8, 12.6, 0]], { r: 0.55, color: C3.steam, speed: 12 });
   m.vTcv = valve3(W, 27, 21, 0, 'y', 0.55, 'dome'); V.pick(m.vTcv.g, 'tcv', tip('tcv'));
   pipe('dump', 'dump', [[27, 25, 0], [27, 25, -9], [44, 25, -9], [44, 8.6, -9], [44, 8.6, -4.6]], { r: 0.3, color: C3.steam, speed: 12 });
   m.vDump = valve3(W, 34, 25, -9, 'x', 0.42, 'dome'); V.pick(m.vDump.g, 'dump', tip('dump'));
-  m.relPl = plume3(W, 8); m.towPl = plume3(W, 16);
+  m.towPl = plume3(W, 16);
 
-  // --- turbine hall: deck, HP turbine, MSR, two LP turbines, generator, exciter ---
-  const hall = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(58, 24, 26)), new T.LineBasicMaterial({ color: 0x3b4853 }));
-  hall.position.set(55, 12, 1); W.add(hall);
-  const deck = box3(54, 0.8, 16, m3(0x5a646d, { roughness: 0.95, metalness: 0 }), 54, 9.6, 0); W.add(deck);
+  // --- turbine hall ---
+  const hall = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(58, 24, 30)), new T.LineBasicMaterial({ color: 0x3b4853 }));
+  hall.position.set(55, 12, 3); W.add(hall);
+  W.add(box3(54, 0.8, 16, m3(0x5a646d, { roughness: 0.95, metalness: 0 }), 54, 9.6, 0));
   for (const x of [30, 42, 54, 66, 78]) for (const z of [-7, 7]) W.add(box3(0.9, 9.2, 0.9, m3(0x5a646d, { roughness: 0.95 }), x, 4.6, z));
   const tg = grp3(0, 0, 0); W.add(tg);
   const hp = turbine3(tg, 30, 36.5, 12.6, 0, 1.1, 1.7, 0xc4a77a, 5);
   const lp1 = turbine3(tg, 39, 47.5, 12.6, 0, 1.6, 3.1, 0x9fb0bd, 6), lp2 = turbine3(tg, 49.5, 58, 12.6, 0, 1.6, 3.1, 0x9fb0bd, 6);
-  const shaft = cylX3(0.35, 42, m3(0x6c7a86, { metalness: 0.6 }), 51, 12.6, 0); tg.add(shaft);
+  tg.add(cylX3(0.35, 42, m3(0x6c7a86, { metalness: 0.6 }), 51, 12.6, 0));
   V.pick(tg, 'turbine', tip('turbine'));
-  const msr = grp3(0, 0, 0); msr.add(cylX3(1.1, 10, m3(0x7f8d99), 38, 13.6, -5.2), cylX3(1.1, 10, m3(0x7f8d99), 38, 13.6, 5.2)); W.add(msr); V.pick(msr, 'turbine', () => '<b>Moisture separator reheater</b><span>Part of the main turbine · click to inspect</span>');
+  const msr = grp3(0, 0, 0); msr.add(cylX3(1.1, 10, m3(0x7f8d99), 38, 13.6, -5.2), cylX3(1.1, 10, m3(0x7f8d99), 38, 13.6, 5.2)); W.add(msr); V.pick(msr, 'turbine', () => '<b>Moisture separator reheaters ×2</b><span>Part of the main turbine · click to inspect</span>');
   pipe('sys-steam', 'turb', [[36.5, 12.6, 0], [36.5, 15.2, 0], [36.5, 15.2, -5.2], [33, 15.2, -5.2], [33, 13.6, -5.2]], { r: 0.35, color: C3.steam, speed: 12, bend: 0.6 });
   pipe('sys-steam', 'turb', [[43, 13.6, -5.2], [45.5, 13.6, -5.2], [45.5, 16.4, -5.2], [45.5, 16.4, 0], [43.2, 16.4, 0], [43.2, 15.6, 0]], { r: 0.35, color: C3.steam, speed: 12, bend: 0.6 });
   pipe('sys-steam', 'turb', [[45.5, 16.4, 0], [53.8, 16.4, 0], [53.8, 15.6, 0]], { r: 0.35, color: C3.steam, speed: 12, bend: 0.6 });
@@ -5717,7 +5851,7 @@ function sim3Build(V) {
   part('generator', gen); m.coup = coup;
   m.rotors = [hp.rotor, lp1.rotor, lp2.rotor]; m.casings = [hp.casing, lp1.casing, lp2.casing];
 
-  // --- condenser, hotwell, condensate & feedwater train ---
+  // --- condenser, condensate pump, heater, two main feed pumps, feed ring to the four SGs ---
   const cond = grp3(48.5, 0, 0);
   cond.add(box3(19, 7.4, 8.4, m3(0x6f7d89), 0, 4.9, 0));
   for (let i = 0; i < 4; i++) cond.add(cylX3(0.18, 19.4, m3(C3.cw), 0, 3.4 + i * 1.1, 4.25));
@@ -5726,88 +5860,158 @@ function sim3Build(V) {
   for (const x of [43.2, 53.8]) pipe('sys-steam', 'turb', [[x, 11, 0], [x, 8.6, 0]], { r: 1.1, color: C3.steam, speed: 6, gap: 1.6 });
   const cp = pump3(W, 48.5, 0.9, 7.5, 0.9); V.pick(cp.g, 'cp', tip('cp')); m.cp = cp;
   const fwh = grp3(36, 3.2, 7.5); fwh.add(cylX3(1, 6, m3(0x7f8d99), 0, 0, 0)); part('fwh', fwh);
-  const mfp = pump3(W, 26, 0.9, 7.5, 1.1); V.pick(mfp.g, 'mfp', tip('mfp')); m.mfp = mfp;
   pipe('sys-feed', 'feed', [[48.5, 0.9, 4.2], [48.5, 0.9, 6.7]], { r: 0.3, color: C3.feed });
   pipe('sys-feed', 'feed', [[47.6, 0.9, 7.5], [41, 0.9, 7.5], [41, 3.2, 7.5], [39, 3.2, 7.5]], { r: 0.3, color: C3.feed });
-  pipe('sys-feed', 'feed', [[33, 3.2, 7.5], [29, 3.2, 7.5], [29, 0.9, 7.5], [27.1, 0.9, 7.5]], { r: 0.3, color: C3.feed });
-  m.fw = pipe('sys-feed', 'feed', [[24.9, 0.9, 7.5], [12, 0.9, 7.5], [12, 22, 7.5], [12, 22, 0.9], [8.2, 22, 0.9]], { r: 0.3, color: C3.feed, bend: 0.8 });
-  m.vFcv = valve3(W, 17, 0.9, 7.5, 'x', 0.42, 'dome'); V.pick(m.vFcv.g, 'fcv', tip('fcv'));
-  // auxiliary feedwater from the condensate storage tank
-  const cst = grp3(33, 0, 17); cst.add(mesh3(new T.CylinderGeometry(3, 3, 9, 28), m3(0xb8c2ca, { roughness: 0.7 }), 0, 4.5, 0)); part('cst', cst);
-  const afw = pump3(W, 22, 0.9, 13, 1, 0x5aa596); V.pick(afw.g, 'afw', tip('afw')); m.afw = afw;
-  pipe('afw', 'afw', [[30.4, 0.9, 15.5], [30.4, 0.9, 13], [22.9, 0.9, 13]], { r: 0.2, color: C3.feed, bend: 0.6 });
-  pipe('afw', 'afw', [[21.1, 0.9, 13], [12, 0.9, 13], [12, 0.9, 8]], { r: 0.2, color: C3.feed, bend: 0.6 });
+  pipe('sys-feed', 'feed', [[33, 3.2, 7.5], [29, 3.2, 7.5], [29, 0.9, 7.5]], { r: 0.3, color: C3.feed });
+  m.mfp = [6.2, 8.8].map((z, i) => {
+    const p = pump3(W, 26, 0.9, z, 1); V.pick(p.g, 'mfp', () => `<b>Main feed pump ${'AB'[i]}</b><span>One of two, each 60 % of full-power feed</span>`);
+    p.lamp = lamp(W, 26.8, 2.3, z + 0.7, 0.28);
+    p.pipes = [pipe('sys-feed', 'mfp' + i, [[29, 0.9, 7.5], [29, 0.9, z], [26.9, 0.9, z]], { r: 0.26, color: C3.feed, bend: 0.4 }), pipe('sys-feed', 'mfp' + i, [[25.1, 0.9, z], [23, 0.9, z], [23, 0.9, 7.5]], { r: 0.26, color: C3.feed, bend: 0.4 })];
+    return p;
+  });
+  m.fw = pipe('sys-feed', 'feed', [[23, 0.9, 7.5], [15, 0.9, 7.5], [15, 20, 7.5], [15, 20, 0], [13, 20, 0]], { r: 0.3, color: C3.feed, bend: 0.8 });
+  m.vFcv = valve3(W, 19.5, 0.9, 7.5, 'x', 0.42, 'dome'); V.pick(m.vFcv.g, 'fcv', tip('fcv'));
+  const ring = []; for (let k = 0; k <= 32; k++) ring.push(pol(13, k * 360 / 32, 20));
+  pipe('sys-feed', 'feed', ring, { r: 0.28, color: C3.feed, bend: 0.4, tip: () => '<b>Feedwater ring header</b><span>Splits feedwater between the four steam generators</span>' });
+  LOOPS.forEach(a => pipe('sys-feed', 'feed', [pol(13, a, 20), pol(10.3, a, 20)], { r: 0.24, color: C3.feed }));
 
-  // --- circulating water: condenser ↔ cooling tower ---
+  // --- auxiliary feedwater: two motor-driven pumps and one steam-turbine-driven pump ---
+  const cst = grp3(33, 0, 17); cst.add(mesh3(new T.CylinderGeometry(3, 3, 9, 28), m3(0xb8c2ca, { roughness: 0.7 }), 0, 4.5, 0)); part('cst', cst);
+  pipe('afw', 'afwS', [[30, 0.9, 17], [26, 0.9, 17], [26, 0.9, 11.5]], { r: 0.22, color: C3.feed, bend: 0.5 });
+  m.afw = [11.5, 13.5, 15.5].map((z, i) => {
+    const p = pump3(W, 22, 0.9, z, 0.9, i === 2 ? 0x7a9a5a : 0x5aa596);
+    V.pick(p.g, 'afw', () => `<b>Auxiliary feed pump ${['MD-A', 'MD-B', 'TD'][i]}</b><span>${i === 2 ? 'Driven by a small steam turbine: needs no AC power' : 'Motor-driven, on safety bus ' + 'AB'[i]} · each 100 %</span>`);
+    p.lamp = lamp(W, 22.8, 2.2, z + 0.7, 0.26);
+    p.pipes = [pipe('afw', 'afw' + i, [[26, 0.9, z], [22.85, 0.9, z]], { r: 0.18, color: C3.feed }), pipe('afw', 'afw' + i, [[21.15, 0.9, z], [16.5, 0.9, z]], { r: 0.18, color: C3.feed })];
+    return p;
+  });
+  W.add(cylX3(0.55, 1.4, m3(0xc4a77a), 22, 0.9, 16.9));
+  m.tdSteam = pipe('afw', 'tds', [[24, 31, 10.5], [24, 31, 18.2], [22, 31, 18.2], [22, 2.3, 18.2], [22, 2.3, 16.9], [22, 1.5, 16.9]], { r: 0.14, color: C3.steam, bend: 0.5, tip: () => '<b>Steam supply to the turbine-driven AFW pump</b><span>Uses the reactor’s own steam: works in a station blackout</span>' });
+  pipe('afw', 'afwH', [[16.5, 0.9, 15.5], [16.5, 0.9, 8]], { r: 0.2, color: C3.feed });
+
+  // --- circulating water: three pumps between the cooling tower and the condenser ---
   const tw = tower3(W, 112, 0, 46, 17); V.pick(tw, 'tower', tip('tower'));
-  const cwp = pump3(W, 80, 1.3, 6, 1.3, 0x5f8f4d); V.pick(cwp.g, 'cwp', tip('cwp')); m.cwp = cwp;
-  pipe('sys-cw', 'cw', [[98, 1.3, 6], [81.2, 1.3, 6]], { r: 0.8, color: C3.cw, speed: 9, gap: 3 });
-  pipe('sys-cw', 'cw', [[78.8, 1.3, 6], [62, 1.3, 6], [62, 3.4, 6], [58, 3.4, 6], [58, 3.4, 3]], { r: 0.8, color: C3.cw, speed: 9, gap: 3, bend: 1.2 });
+  pipe('sys-cw', 'cw', [[98, 1.3, 6], [90, 1.3, 6]], { r: 0.8, color: C3.cw, speed: 9, gap: 3 });
+  pipe('sys-cw', 'cw', [[90, 1.3, 2.4], [90, 1.3, 9.6]], { r: 0.7, color: C3.cw, flow: false });
+  m.cwp = [3, 6, 9].map((z, i) => {
+    const p = pump3(W, 80, 1.3, z, 1.15, 0x5f8f4d); V.pick(p.g, 'cwp', () => `<b>Circulating water pump ${i + 1}</b><span>One of three, each about a third of the cooling water</span>`);
+    p.lamp = lamp(W, 81, 3.3, z + 0.8, 0.3);
+    p.pipes = [pipe('sys-cw', 'cw' + i, [[90, 1.3, z], [81.1, 1.3, z]], { r: 0.55, color: C3.cw, speed: 9, gap: 3 }), pipe('sys-cw', 'cw' + i, [[78.9, 1.3, z], [70, 1.3, z]], { r: 0.55, color: C3.cw, speed: 9, gap: 3 })];
+    return p;
+  });
+  pipe('sys-cw', 'cw', [[70, 1.3, 2.4], [70, 1.3, 9.6]], { r: 0.7, color: C3.cw, flow: false });
+  pipe('sys-cw', 'cw', [[70, 1.3, 6], [62, 1.3, 6], [62, 3.4, 6], [58, 3.4, 6], [58, 3.4, 3]], { r: 0.8, color: C3.cw, speed: 9, gap: 3, bend: 1.2 });
   pipe('sys-cw', 'cw', [[58, 6.4, -3], [62, 6.4, -3], [62, 6.4, -6], [100, 6.4, -6]], { r: 0.8, color: new T.Color(C3.cw).lerp(new T.Color(C3.hot), 0.25).getHex(), speed: 9, gap: 3, bend: 1.2 });
 
-  // --- electrical: bus duct, main transformer, switchyard ---
+  // --- electrical: generator → transformer → switchyard → two independent offsite lines ---
   pipe('generator', 'elec', [[73.3, 12.6, 0], [76, 12.6, 0], [76, 4, 0], [80, 4, 0], [80, 4, -10.2]], { r: 0.35, color: 0x6c5f2a, bead: C3.elec, speed: 14, bend: 0.6 });
   const xf = grp3(80, 0, -12); xf.add(box3(5, 5, 4, m3(0x4c5a66), 0, 2.5, 0));
-  for (let i = 0; i < 5; i++) xf.add(box3(0.25, 4, 3.6, m3(0x3b4853), -2.6, 2.6, 0 - 1.6 + i * 0.8));
+  for (let i = 0; i < 5; i++) xf.add(box3(0.25, 4, 3.6, m3(0x3b4853), -2.6, 2.6, -1.6 + i * 0.8));
   for (const dx of [-1.4, 0, 1.4]) xf.add(mesh3(new T.CylinderGeometry(0.18, 0.28, 2.4, 8), m3(0xc9b48a), dx, 6.2, 0));
   const brkMat = new T.MeshBasicMaterial({ color: C3.good }); const brk = new T.Mesh(new T.SphereGeometry(0.45, 14, 10), brkMat); brk.position.set(0, 7.8, 1.9); brk.userData.noHi = true; xf.add(brk);
   part('generator', xf); m.brkMat = brkMat;
-  const pyl = grp3(94, 0, -12), pm = m3(0x8b99a5, { metalness: 0.6 });
-  for (const [a, b] of [[-1.5, -1.5], [1.5, -1.5], [-1.5, 1.5], [1.5, 1.5]]) { const l = box3(0.25, 16, 0.25, pm, a * 0.6, 8, b * 0.6); l.rotation.z = -a * 0.025; l.rotation.x = b * 0.025; pyl.add(l); }
-  pyl.add(box3(8, 0.3, 0.3, pm, 0, 13, 0), box3(6, 0.3, 0.3, pm, 0, 15.5, 0)); W.add(pyl);
-  for (const dz of [-0.6, 0, 0.6]) pipe('generator', 'elec', [[80, 7.4, -12 + dz], [94, 13, -12 + dz], [150, 13, -12 + dz]], { r: 0.06, color: 0x7d7354, bead: C3.elec, speed: 18, gap: 4, bend: 0.1 });
-  // a few surroundings for scale: a road and an admin block
-  W.add(box3(200, 0.05, 6, m3(0x1d262d, { roughness: 1 }), 45, 0.05, 32));
-  W.add(box3(16, 6, 10, m3(0x46525c, { roughness: 0.9 }), -28, 3, -18));
+  W.add(box3(10, 0.4, 18, m3(0x2a333b, { roughness: 1 }), 90, 0.2, -18));
+  m.lines = [-12, -24].map((z, li) => {
+    const pyl = grp3(96, 0, z), pm = m3(0x8b99a5, { metalness: 0.6 });
+    for (const [a, b] of [[-1.5, -1.5], [1.5, -1.5], [-1.5, 1.5], [1.5, 1.5]]) { const l = box3(0.25, 16, 0.25, pm, a * 0.6, 8, b * 0.6); l.rotation.z = -a * 0.025; l.rotation.x = b * 0.025; pyl.add(l); }
+    pyl.add(box3(8, 0.3, 0.3, pm, 0, 13, 0), box3(6, 0.3, 0.3, pm, 0, 15.5, 0)); W.add(pyl);
+    V.pick(pyl, 'generator', () => `<b>Offsite power line ${li + 1}</b><span>One of two independent grid connections · ${S.red.lines[li] && !S.sbo ? 'energised' : 'DEAD'}</span>`);
+    const cond3 = [-0.6, 0, 0.6].map(dz => pipe('generator', 'line' + li, [[li ? 84 : 80, 7.4, (li ? -20 : -12) + dz], [96, 13, z + dz], [150, 13, z + dz]], { r: 0.07, color: 0x7d7354, bead: C3.elec, speed: 18, gap: 4, bend: 0.1 }));
+    return cond3;
+  });
+  W.add(mesh3(new T.CylinderGeometry(0.6, 0.6, 7.4, 10), m3(0x4c5a66), 84, 3.7, -20));
+
+  // --- emergency diesel generators A and B, and the four protection channel cabinets ---
+  m.edg = [-6, -13].map((z, i) => {
+    const g = grp3(-31, 0, z); g.add(box3(8, 4.6, 5, m3(0x4c5a66, { roughness: 0.8 }), 0, 2.3, 0));
+    g.add(mesh3(new T.CylinderGeometry(0.35, 0.35, 3, 10), m3(0x3b4853), 2.5, 6, -1.2), mesh3(new T.CylinderGeometry(0.35, 0.35, 3, 10), m3(0x3b4853), 2.5, 6, 1.2));
+    const lm = lamp(g, -4.1, 3.6, 0, 0.45);
+    part('edg', g, () => `<b>Emergency diesel generator ${'AB'[i]}</b><span>Powers safety bus ${'AB'[i]} if the grid is lost · click to inspect</span>`);
+    return { g, lamp: lm, pl: plume3(W, 6), x: -28.5, z };
+  });
+  const ctl = grp3(-31, 0, -25); ctl.add(box3(14, 6, 8, m3(0x46525c, { roughness: 0.9 }), 0, 3, 0)); W.add(ctl);
+  m.cab = [0, 1, 2, 3].map(i => {
+    const g = grp3(-35.5 + i * 3, 0, -20.4); g.add(box3(1.6, 3, 0.9, m3(0x2f3a44), 0, 1.5, 0));
+    const lm = lamp(g, 0, 3.4, 0, 0.32); part('rps', g, () => `<b>Protection channel ${['I', 'II', 'III', 'IV'][i]}</b><span>One of four · two must agree to trip the reactor</span>`);
+    return lm;
+  });
+  W.add(box3(200, 0.05, 6, m3(0x1d262d, { roughness: 1 }), 45, 0.05, 34));
 
   // --- labels: name + a live reading ---
-  const L = (anchor, id, inst, minor) => { const l = V.label(anchor, '', 'v3-live'); l.minor = !!minor; return { id, inst, l }; };
+  const L = (pos, id, fn, minor) => { const l = V.label(new T.Vector3(pos[0], pos[1], pos[2]), '', 'v3-live'); l.minor = !!minor; return { id, fn, l }; };
+  const R = () => S.red, st = (ok, run, idle) => !ok ? 'FAILED' : run ? 'running' : idle;
   m.labels = [
-    L(new T.Vector3(-8, 18, 0), 'Reactor', 'NI-001'), L(new T.Vector3(6.6, 36.5, 0), 'Steam generator', 'LT-517'),
-    L(new T.Vector3(-1, 25.5, 6), 'Pressurizer', 'PT-455', true), L(new T.Vector3(1.5, 15, -5), 'Coolant pump', 'FT-414', true),
-    L(new T.Vector3(44, 17, 0), 'Turbine', 'ST-600'), L(new T.Vector3(67, 16, 0), 'Generator', 'JT-700'),
-    L(new T.Vector3(48.5, 9, 4.5), 'Condenser', 'PT-800'), L(new T.Vector3(112, 48, 0), 'Cooling tower', null),
-    L(new T.Vector3(0, 46, 0), 'Containment', null, true), L(new T.Vector3(-27, 14.5, 14), 'Emergency water (RWST)', null, true),
-    L(new T.Vector3(26, 3.5, 7.5), 'Feed pump', 'FT-510', true), L(new T.Vector3(80, 9, -12), 'Transformer', null, true)
+    L([0, 19, 0], 'Reactor', s => INST['NI-001'].get(s)),
+    L([-9, 39, -9], 'Steam generators ×4', s => 'level ' + INST['LT-517'].get(s)),
+    L([0, 28, 11], 'Pressurizer', s => INST['PT-455'].get(s), true),
+    L([6, 15.5, -9], 'Coolant pumps ×4', s => s.pumpOn.filter(Boolean).length + ' of 4 running', true),
+    L([44, 17, 0], 'Turbine', s => INST['ST-600'].get(s)), L([67, 16, 0], 'Generator', s => INST['JT-700'].get(s)),
+    L([48.5, 9, 4.5], 'Condenser', s => INST['PT-800'].get(s)), L([112, 48, 0], 'Cooling tower', null),
+    L([0, 46, 0], 'Containment', null, true), L([-27, 14.5, 14], 'RWST', null, true),
+    L([26, 3.6, 7.5], 'Main feed pumps ×2', s => R().mfpRun.filter(Boolean).length + ' of 2 running', true),
+    L([22, 3.2, 13.5], 'Aux feed ×3', s => { const n = R().afwRun.filter(Boolean).length; return n ? n + ' of 3 running' : 'standby'; }, true),
+    L([-21, 3.4, 9.5], 'Safety injection ×2', s => { const n = R().hpiRun.filter(Boolean).length; return n ? n + ' of 2 injecting' : 'standby'; }, true),
+    L([80, 4.2, 6], 'CW pumps ×3', s => (s.cw ? Math.min(s.lab.cwN, s.cwMax == null ? 3 : s.cwMax) : 0) + ' of 3 running', true),
+    L([-31, 7, -6], 'Diesel A', s => st(R().edg[0] && !s.sbo, R().edgRun[0], R().lop ? 'starting' : 'standby')),
+    L([-31, 7, -13], 'Diesel B', s => st(R().edg[1] && !s.sbo, R().edgRun[1], R().lop ? 'starting' : 'standby')),
+    L([-31, 6.5, -20.4], 'Protection I–IV', s => s.red.ch.map(c => c === 'ok' ? '●' : c === 'trip' ? '✕' : '–').join(' '), true),
+    L([96, 18, -18], 'Offsite lines ×2', s => (s.sbo ? 0 : R().lines.filter(Boolean).length) + ' of 2 live')
   ];
   const key = document.createElement('div'); key.className = 'v3-key';
-  key.innerHTML = [['hot', 'Hot reactor coolant'], ['cold', 'Cooled reactor coolant'], ['steam', 'Steam'], ['feed', 'Feedwater'], ['cw', 'Cooling water'], ['si', 'Safety injection'], ['elec', 'Electricity']].map(([c, t]) => `<span><i style="background:var(--${c === 'si' ? 'signal' : c})"></i>${t}</span>`).join('') + '<span><i style="background:var(--good)"></i>Valve open</span><span><i style="background:var(--alarm)"></i>Valve shut</span>';
+  key.innerHTML = [['hot', 'Hot reactor coolant'], ['cold', 'Cooled reactor coolant'], ['steam', 'Steam'], ['feed', 'Feedwater'], ['cw', 'Cooling water'], ['si', 'Safety injection'], ['elec', 'Electricity']].map(([c, t]) => `<span><i style="background:var(--${c === 'si' ? 'signal' : c})"></i>${t}</span>`).join('')
+    + '<span><i style="background:var(--good)"></i>Valve open · unit running</span><span><i style="background:var(--alarm)"></i>Valve shut · unit failed</span><span><i style="background:var(--warn)"></i>Starting · bypassed</span>';
   V.host.appendChild(key);
-  m.beacons = {};
-  m.pipes = P;
+  m.beacons = {}; m.pipes = P;
   m.xray = on => {
     cMat.opacity = on ? 0.13 : 0.92; cMat.depthWrite = !on; cMat.needsUpdate = true;
     for (const c of m.casings) { c.material.opacity = on ? 0.28 : 0.95; c.material.depthWrite = !on; c.material.needsUpdate = true; }
   };
-  m.targets = id => ({ rpv: [-8, 19, 0], sg: [6.6, 38, 0], pzr: [-1, 26, 6], rcp: [1.5, 16, -5], porv: [-1, 30, 10], block: [-1, 30, 8.2], spray: [-3, 21, -5], prt: [-1, 5, 12], hpi: [-21, 4, 9], chk: [-12.5, 8, -5], rwst: [-27, 16, 14], msiv: [23.5, 33.5, 0], relief: [20, 41, 0], dump: [34, 27.5, -9], tcv: [27, 23.5, 0], turbine: [44, 18, 0], generator: [66, 17, 0], condenser: [48.5, 10, 0], cp: [48.5, 4, 7.5], fwh: [36, 6, 7.5], mfp: [26, 4, 7.5], fcv: [17, 3.5, 7.5], afw: [22, 4, 13], cst: [33, 11, 17], cwp: [80, 5, 6], tower: [112, 50, 0], 'sys-primary': [0, 14, 0], 'sys-steam': [16, 34, 0], 'sys-feed': [12, 24, 7.5], 'sys-cw': [90, 9, -6] })[id];
+  m.targets = id => ({ rpv: [0, 19, 0], sg: [6.4, 38, -6.4], pzr: [0, 26, 11], rcp: [1.04, 16, -5.9], porv: [0, 30, 13.7], block: [0, 30, 12.8], spray: [3.94, 21, 0.69], prt: [0, 5, 15], hpi: [-21, 4, 9.5], chk: [-16, 8, 8], rwst: [-27, 16, 14], msiv: [20.5, 33.5, -6.4], relief: [17.9, 35, -6.4], dump: [34, 27.5, -9], tcv: [27, 23.5, 0], turbine: [44, 18, 0], generator: [66, 17, 0], condenser: [48.5, 10, 0], cp: [48.5, 4, 7.5], fwh: [36, 6, 7.5], mfp: [26, 4, 7.5], fcv: [19.5, 3.5, 7.5], afw: [22, 4, 13.5], cst: [33, 11, 17], cwp: [80, 5, 6], tower: [112, 50, 0], 'sys-primary': [3, 14, -3], 'sys-steam': [16, 34, 0], 'sys-feed': [13, 22, 0], 'sys-cw': [90, 9, -6] })[id];
   SIM3.m = m;
   V.update = dt => sim3Tick(V, m, dt);
 }
 function sim3Tick(V, m, dt) {
   const s = S; if (!s) return;
-  for (const p of m.pipes) pipeTick(p, dt, flowVal(p.fk));
-  const ps = s.pumpSp.reduce((a, b) => a + b, 0) / 4;
-  spin3(m.rcp, dt, 9 * ps); spin3(m.hpi, dt, s.siActive ? 9 : 0); spin3(m.cp, dt, s.fwPump ? 9 : 0); spin3(m.mfp, dt, s.fwPump ? 9 : 0);
-  spin3(m.afw, dt, s.afw ? 9 : 0); spin3(m.cwp, dt, s.cw ? 7 : 0);
-  // turbine-generator: shown in slow motion (1/60 of real speed)
+  const R = s.red, lampSet = (mat, st) => mat.color.setHex(st === 'run' ? C3.good : st === 'fail' ? C3.bad : st === 'warn' ? C3.warn : C3.grey);
+  for (const p of m.pipes) if (!/^(loop|mfp|afw|hpi|cw|line)\d$/.test(p.fk) && p.fk !== 'afwS' && p.fk !== 'afwH' && p.fk !== 'tds') pipeTick(p, dt, flowVal(p.fk));
+  // the four loops: each pump drives its own loop; with every pump stopped, natural circulation remains
+  const nat = s.F < 0.05 ? s.Feff : 0;
+  m.loops.forEach((lp, i) => {
+    const v = Math.max(s.pumpSp[i], nat); for (const p of lp.pipes) pipeTick(p, dt, v);
+    spin3(lp.pump, dt, 9 * s.pumpSp[i]); lampSet(lp.lamp, s.pumpOn[i] ? 'run' : s.pumpLocked[i] ? 'fail' : 'off');
+  });
+  m.mfp.forEach((p, i) => { const run = R.mfpRun[i]; spin3(p, dt, run ? 9 : 0); lampSet(p.lamp, !R.mfp[i] ? 'fail' : run ? 'run' : 'off'); for (const q of p.pipes) pipeTick(q, dt, run ? s.feedMain / Math.max(1, R.mfpRun.filter(Boolean).length) : 0); });
+  m.afw.forEach((p, i) => { const run = R.afwRun[i]; spin3(p, dt, run ? 9 : 0); lampSet(p.lamp, !R.afw[i] ? 'fail' : run ? 'run' : s.afw ? 'warn' : 'off'); for (const q of p.pipes) pipeTick(q, dt, run ? 0.6 : 0); });
+  for (const p of m.pipes) if (p.fk === 'afwS' || p.fk === 'afwH') pipeTick(p, dt, s.afwFlow * 4);
+  for (const p of m.pipes) if (p.fk === 'tds') pipeTick(p, dt, R.afwRun[2] ? 0.8 : 0);
+  m.hpi.forEach((p, i) => { const run = R.hpiRun[i]; spin3(p, dt, run ? 9 : 0); lampSet(p.lamp, !R.hpi[i] ? 'fail' : run ? 'run' : s.siActive ? 'warn' : 'off'); for (const q of p.pipes) pipeTick(q, dt, run ? s.siFlow : 0); });
+  const ncw = s.cw ? Math.min(s.lab.cwN, s.cwMax == null ? 3 : s.cwMax) : 0, lim = s.cwMax == null ? 3 : s.cwMax;
+  m.cwp.forEach((p, i) => { const run = i < ncw; spin3(p, dt, run ? 7 : 0); lampSet(p.lamp, i >= lim ? 'fail' : run ? 'run' : 'off'); for (const q of p.pipes) pipeTick(q, dt, run ? 0.9 : 0); });
+  spin3(m.cp, dt, s.fwPump ? 9 : 0);
+  // offsite lines: power flows out while the generator is on line; a dead line goes dark
+  m.lines.forEach((cs, li) => { const live = R.lines[li] && !s.sbo; for (const p of cs) { pipeTick(p, dt, live ? Math.max(0.15, flowVal('elec')) : 0); p.mat.color.setHex(live ? 0x9c8a46 : 0x2a2f33); } });
+  // diesels: lamp and exhaust while running
+  m.edg.forEach((e, i) => { const run = R.edgRun[i]; lampSet(e.lamp, !R.edg[i] || s.sbo ? 'fail' : run ? 'run' : R.lop ? 'warn' : 'off'); plumeTick(e.pl, dt, run ? 1 : 0, { x: e.x, y: 7.5, z: e.z, rise: 8, drift: 3, wob: 0.4, r0: 0.5, grow: 2.2, op: 0.55, speed: 0.6 }); for (const p of e.pl.puffs) p.m.material.color.setHex(0x8a8f94); });
+  m.cab.forEach((mat, i) => { const c = R.ch[i], t = c === 'trip' || (c === 'ok' && (s.trip || rpsCause(s))); mat.color.setHex(c === 'byp' ? C3.warn : t ? C3.bad : C3.good); });
+  // turbine-generator: slow motion (1/60 of real speed)
   if (!RM) { m.rotAng = (m.rotAng || 0) + dt * (s.rpm / 60) * 2 * Math.PI / 60; for (const r of m.rotors) r.rotation.y = m.rotAng; m.coup.rotation.x = m.rotAng; }
-  // control rods: 0 % = fully inserted, 100 % = withdrawn above the core
   m.rods.position.y = 4.3 + 4.3 * clamp(s.rod / 100, 0, 1);
   const g = clamp((Math.log10(Math.max(s.n, 1e-9)) + 6) / 6, 0, 1), ft = clamp((s.Tfuel - 300) / 1100, 0, 1);
   m.fuelMat.color.copy(lerpHex(0x6b7a86, 0xff8c46, ft)); m.fuelMat.emissive.setRGB(0.12 * g, 0.42 * g, 0.95 * g);
   m.glow.intensity = 3.2 * g;
-  // pressurizer and steam generator levels
   const pzTop = 13.2 + 9.6 * clamp(s.Lp / 100, 0, 1); m.pzW.scale.y = Math.max(0.01, pzTop - 13.2); m.pzW.position.y = 13.2 + (pzTop - 13.2) / 2;
   const hOn = s.Lp < 12 ? 0 : s.htr; m.htrMat.emissive.setRGB(0.9 * hOn, 0.25 * hOn, 0.05 * hOn);
-  const sgTop = 12.8 + 17 * clamp(s.Ldisp / 100, 0, 1.15); m.sgW.scale.y = Math.max(0.01, sgTop - 12.8); m.sgW.position.y = 12.8 + (sgTop - 12.8) / 2;
-  // valves: green = open, red = shut
-  m.vSpray.set(s.sprayEff); m.vBlock.set(s.block ? 0 : 1); m.vPorv.set(s.porvActual ? 1 : 0); m.vRel.set(s.Srel > 1 ? 1 : 0);
-  m.vMsiv.set(1); m.vTcv.set(s.tv); m.vDump.set(s.dump); m.vFcv.set(s.fwPump ? s.fv : 0); m.vChk.set(s.siFlow > 0.01 ? 1 : 0);
+  const sgTop = 12.8 + 17 * clamp(s.Ldisp / 100, 0, 1.15);
+  for (const w of m.sgW) { w.scale.y = Math.max(0.01, sgTop - 12.8); w.position.y = 12.8 + (sgTop - 12.8) / 2; }
+  m.vSpray.set(s.sprayEff); m.vBlock.forEach(v => v.set(s.block ? 1 : 0)); m.vPorv.forEach(v => v.set(s.porvActual ? 1 : 0));
+  m.psv.forEach(v => v.set(s.svFlow > 0 ? 1 : 0)); m.mssv.forEach(v => v.set(s.Srel > 1 ? 1 : 0));
+  for (let i = 0; i < 4; i++) m['msiv' + i].set(1);
+  m.vTcv.set(s.tv); m.vDump.set(s.dump); m.vFcv.set(s.fwPump ? s.fv : 0); m.vChk.set(s.siFlow > 0.01 ? 1 : 0);
   m.brkMat.color.setHex(s.breaker ? C3.bad : C3.good);
-  // plumes: cooling tower (waste heat) and SG relief valves
   const heat = clamp((s.Sturb - s.MWe + s.Sdump) / 2000, 0, 1) * (s.cw ? 1 : 0);
   plumeTick(m.towPl, dt, heat, { x: 112, y: 46, z: 0, rise: 42, drift: 16, wob: 2.5, r0: 6, grow: 13, op: 0.32, speed: 0.06 });
-  plumeTick(m.relPl, dt, clamp(s.Srel / 400, 0, 1), { x: 20, y: 39, z: 0, rise: 14, drift: 3, wob: 0.6, r0: 0.8, grow: 3.5, op: 0.7, speed: 0.5 });
+  const rel = clamp(s.Srel / 400, 0, 1);
+  for (const r of m.relPl) plumeTick(r.pl, dt, rel, { x: r.x, y: 34, z: r.z, rise: 12, drift: 3, wob: 0.5, r0: 0.6, grow: 3, op: 0.7, speed: 0.5 });
   // mission targets not yet inspected: a bobbing marker above each
   const want = new Set(M && M.def.targets ? M.def.targets.filter(t => !M.inspected.has(t)) : []);
   for (const id of want) if (!m.beacons[id] && m.targets(id)) {
@@ -5816,12 +6020,8 @@ function sim3Tick(V, m, dt) {
   }
   for (const id in m.beacons) { const b = m.beacons[id]; if (!want.has(id)) { V.root.remove(b); b.geometry.dispose(); b.material.dispose(); delete m.beacons[id]; } else b.position.y = b.userData.y0 + Math.sin(performance.now() / 260) * 0.6; }
   V.highlight(SEL);
-  // live labels (four times a second)
   m.lt = (m.lt || 0) + dt;
-  if (m.lt > 0.25) {
-    m.lt = 0;
-    for (const L of m.labels) { const ins = L.inst && INST[L.inst]; L.l.el.innerHTML = `<b>${L.id}</b>${ins ? `<span>${ins.get(s)}</span>` : ''}`; }
-  }
+  if (m.lt > 0.25) { m.lt = 0; for (const L of m.labels) L.l.el.innerHTML = `<b>${L.id}</b>${L.fn ? `<span>${L.fn(s)}</span>` : ''}`; }
 }
 
 // expanded (full-window) mode has no room for the inspector, so a compact card shows the selected part
@@ -6113,6 +6313,152 @@ function v3Frame(dt) {
 }
 
 /* =====================================================================
+   Redundancy board: every backup train in the plant, live, with
+   fail / repair buttons. Real plants are built so that any single
+   failure still leaves enough equipment to shut down and cool the core.
+   ===================================================================== */
+const RED_ST = { run: 'Running', stby: 'Standby', start: 'Starting', fail: 'Failed', nopwr: 'No power', nosteam: 'No steam', off: 'Stopped', trip: 'Tripped', byp: 'Bypassed', ok: 'In service', lift: 'Lifting', shut: 'Closed', open: 'Open' };
+const RED_ICON = {
+  pump: '<circle cx="14" cy="14" r="10"/><path d="M10,8 L21,14 L10,20 Z" class="f"/>',
+  gen: '<circle cx="14" cy="14" r="10"/><path d="M9,14 q2.5,-5 5,0 t5,0" fill="none"/>',
+  line: '<path d="M8,25 L14,3 L20,25 M9.5,19 H18.5 M11,12 H17" fill="none"/>',
+  cab: '<rect x="7" y="3" width="14" height="22" rx="2"/><circle cx="14" cy="10" r="2.6" class="f"/><path d="M10,17 H18 M10,20.5 H18" fill="none"/>',
+  valve: '<path d="M4,8 L24,20 L24,8 L4,20 Z"/>',
+  td: '<path d="M4,9 L13,6 L13,22 L4,19 Z"/><circle cx="20" cy="14" r="6"/><path d="M17.5,10.5 L24,14 L17.5,17.5 Z" class="f"/>'
+};
+const RED_GROUPS = [
+  { id: 'grid', t: 'Offsite power', n: '2 independent lines', icon: 'line',
+    rule: 'Two separate transmission lines bring power from the grid. Either one alone runs the whole plant.',
+    units: [0, 1].map(i => ({ l: 'Line ' + (i + 1), sub: 'grid connection', st: s => s.sbo ? 'off' : s.red.lines[i] ? 'run' : 'fail', click: s => redFlip(s, 'lines', i, `Offsite line ${i + 1}`) })),
+    need: () => 1, note: s => s.red.offsite ? '' : 'Both lines lost: the diesel generators must power the safety buses.' },
+  { id: 'edg', t: 'Emergency diesel generators', n: '2 × 100 %', icon: 'gen',
+    rule: 'One diesel per safety bus. They wait in standby and start in about 10 seconds if offsite power is lost. Either one powers enough equipment to cool the core.',
+    units: ['A', 'B'].map((k, i) => ({ l: 'EDG-' + k, sub: 'safety bus ' + k, st: s => { const R = s.red; return !R.edg[i] || s.sbo ? 'fail' : R.edgRun[i] ? 'run' : R.lop ? 'start' : 'stby'; }, click: s => redFlip(s, 'edg', i, 'Diesel generator ' + k) })),
+    need: s => s.red.offsite ? 0 : 1, note: s => s.sbo ? 'Station blackout: neither diesel started.' : '' },
+  { id: 'rcp', t: 'Reactor coolant loops', n: '4 loops, 25 % each', icon: 'pump',
+    rule: 'Each loop has its own steam generator and pump. At power all four must run: below 90 % flow the reactor trips on purpose. After a trip, natural circulation alone carries decay heat.',
+    units: [0, 1, 2, 3].map(i => ({ l: 'RCP-' + 'ABCD'[i], sub: 'loop ' + (i + 1), st: s => s.pumpLocked[i] && !s.pumpOn[i] ? 'nopwr' : s.pumpOn[i] ? (s.pumpSp[i] > 0.9 ? 'run' : 'start') : 'off',
+      click: s => { if (s.pumpLocked[i]) return; s.pumpOn[i] = !s.pumpOn[i]; log(`RCP-${'ABCD'[i]} ${s.pumpOn[i] ? 'started' : 'stopped'}`, s.pumpOn[i] ? 'info' : 'warn'); } })),
+    need: s => s.trip || s.n < 0.1 ? 0 : 4, avail: s => s.pumpOn.filter(Boolean).length },
+  { id: 'mfp', t: 'Main feedwater pumps', n: '2 × 60 %', icon: 'pump',
+    rule: 'Two pumps share the load. Lose one and the turbine automatically runs back to 55 % power, which one pump can still feed. Lose both and auxiliary feedwater takes over.',
+    units: ['A', 'B'].map((k, i) => ({ l: 'MFP-' + k, sub: 'feedwater', st: s => !s.red.mfp[i] ? 'fail' : s.red.lop || s.sbo ? 'nopwr' : s.fwPump ? 'run' : 'off', click: s => redFlip(s, 'mfp', i, 'Main feed pump ' + k) })),
+    need: s => s.trip ? 0 : s.loadFrac > 0.6 ? 2 : 1 },
+  { id: 'afw', t: 'Auxiliary feedwater', n: '3 × 100 %', icon: 'pump',
+    rule: 'Two motor-driven pumps, one on each safety bus, plus a steam-turbine-driven pump that runs on the reactor’s own steam and needs no AC power. Any one keeps the steam generators supplied.',
+    units: [['MD-A', 'motor · bus A'], ['MD-B', 'motor · bus B'], ['TD', 'steam turbine']].map(([l, sub], i) => ({ l, sub, icon: i === 2 ? 'td' : null,
+      st: s => { const R = s.red; return !R.afw[i] ? 'fail' : R.afwRun[i] ? 'run' : !s.afw ? 'stby' : i === 2 ? 'nosteam' : 'nopwr'; }, click: s => redFlip(s, 'afw', i, 'Auxiliary feed pump ' + l) })),
+    need: () => 1 },
+  { id: 'hpi', t: 'High-pressure injection', n: '2 trains × 100 %', icon: 'pump',
+    rule: 'Two complete, physically separated trains, each with its own pump, valves and power supply. Either one can refill the reactor coolant system after a leak.',
+    units: ['A', 'B'].map((k, i) => ({ l: 'Train ' + k, sub: 'HPI pump · bus ' + k, st: s => { const R = s.red; return !R.hpi[i] ? 'fail' : R.hpiRun[i] ? 'run' : !s.siActive ? 'stby' : 'nopwr'; }, click: s => redFlip(s, 'hpi', i, 'Safety injection train ' + k) })),
+    need: () => 1 },
+  { id: 'rps', t: 'Reactor protection', n: '4 channels, 2-out-of-4 voting', icon: 'cab', wide: true,
+    rule: 'Every trip signal is measured four times by separate channels. Two must agree to trip the reactor, so one failed channel can neither cause a false trip nor block a real one. Only one channel may be bypassed, for testing. Click a channel: fail it tripped → bypass it → back in service.',
+    units: ['I', 'II', 'III', 'IV'].map((k, i) => ({ l: 'Channel ' + k, sub: 'protection set', st: s => { const c = s.red.ch[i]; return c === 'trip' ? 'trip' : c === 'byp' ? 'byp' : (rpsCause(s) || s.trip ? 'trip' : 'ok'); }, click: s => redChan(s, i) })),
+    need: () => 2, avail: s => s.red.ch.filter(c => c !== 'byp').length },
+  { id: 'cw', t: 'Circulating-water pumps', n: '3 × 33 %', icon: 'pump',
+    rule: 'Three pumps push cooling water through the condenser. Losing one raises condenser pressure and costs some output, but the plant keeps running. Set how many run in the Thermodynamics lab.',
+    units: [0, 1, 2].map(i => ({ l: 'CWP-' + (i + 1), sub: 'cooling water', st: s => { const lim = s.cwMax == null ? 3 : s.cwMax; return i >= lim ? 'fail' : !s.cw ? (s.red.lop || s.sbo ? 'nopwr' : 'off') : i < s.lab.cwN ? 'run' : 'off'; } })),
+    need: s => s.trip ? 0 : 2 },
+  { id: 'relief', t: 'Overpressure protection', n: 'many valves', icon: 'valve',
+    rule: 'Relief and safety valves need no power to open: springs set the lifting pressure. The reactor coolant system has a relief valve and three safety valves; each of the four steam lines has five safety valves.',
+    units: [{ l: 'PORV', sub: 'relief valve', st: s => s.porvActual ? 'open' : 'shut' }, { l: 'PSV ×3', sub: 'pressurizer safety', st: s => s.svFlow > 0 ? 'lift' : 'shut' }, { l: 'MSSV ×20', sub: 'steam-line safety', st: s => s.Srel > 1 ? 'lift' : 'shut' }],
+    need: () => 0 }
+];
+const RED_GOOD = new Set(['run', 'ok', 'stby', 'shut']), RED_DOWN = new Set(['fail', 'nopwr', 'nosteam', 'byp']);
+function redFlip(s, key, i, name) {
+  const R = s.red; R[key][i] = !R[key][i];
+  log(`${name} ${R[key][i] ? 'repaired and back in service' : 'FAILED'}`, R[key][i] ? 'good' : 'alarm');
+  if (key === 'mfp' && !R.mfp[i] && R.mfp.filter(Boolean).length === 1 && s.fwPump && s.breaker && s.loadSet > 60) {
+    s.loadSet = 55; s.rodAuto = true; log('TURBINE RUNBACK to 55 %: one main feed pump cannot feed full power. Rods placed in automatic.', 'warn');
+  }
+}
+function redChan(s, i) {
+  const R = s.red, c = R.ch[i], k = ['I', 'II', 'III', 'IV'][i];
+  if (c === 'ok') { R.ch[i] = 'trip'; log(`Protection channel ${k} failed in the tripped state`, 'alarm'); }
+  else if (c === 'trip') {
+    if (R.ch.some((x, j) => j !== i && x === 'byp')) { R.ch[i] = 'ok'; log(`Channel ${k} back in service (another channel is already bypassed, so it cannot be bypassed too)`, 'info'); }
+    else { R.ch[i] = 'byp'; log(`Protection channel ${k} bypassed for testing: trip logic is now 2-out-of-3`, 'warn'); }
+  } else { R.ch[i] = 'ok'; log(`Protection channel ${k} back in service`, 'good'); }
+}
+function redRepairAll(s) {
+  const R = s.red; R.lines = [true, true]; R.edg = [true, true]; R.hpi = [true, true]; R.afw = [true, true, true]; R.mfp = [true, true]; R.ch = ['ok', 'ok', 'ok', 'ok'];
+  log('All redundant equipment repaired and returned to service', 'good');
+}
+function buildRed() {
+  $('redGrid').innerHTML = RED_GROUPS.map(g => `<div class="red-g${g.wide ? ' wide' : ''}" id="rg-${g.id}">
+    <div class="red-gh"><div><b>${g.t}</b><span class="note">${g.n}</span></div><span class="red-m" id="rm-${g.id}"></span></div>
+    <div class="red-units">${g.units.map((u, k) => `<button class="red-u" id="ru-${g.id}-${k}"${u.click ? '' : ' disabled'} title="${u.click ? 'Click to fail or repair' : 'Display only'}">
+      <svg viewBox="0 0 28 28" class="red-ic" aria-hidden="true">${RED_ICON[u.icon || g.icon]}</svg><span class="red-ul">${u.l}</span><span class="red-us">${u.sub}</span><span class="red-st" id="rs-${g.id}-${k}"></span></button>`).join('')}</div>
+    <p class="red-rule">${g.rule}</p><p class="red-note" id="rn-${g.id}"></p></div>`).join('');
+  RED_GROUPS.forEach(g => g.units.forEach((u, k) => { if (u.click) $(`ru-${g.id}-${k}`).onclick = () => { u.click(S); updateRed(); }; }));
+  $('redRepair').onclick = () => { redRepairAll(S); updateRed(); };
+  $('redToggle').onclick = () => { const on = $('redBody').hidden; $('redBody').hidden = !on; $('redToggle').setAttribute('aria-pressed', String(on)); $('redToggle').textContent = on ? 'Hide' : 'Show'; try { localStorage.setItem('pwr-red-open', on ? '1' : '0'); } catch (e) { } };
+  try { if (localStorage.getItem('pwr-red-open') === '0') $('redToggle').click(); } catch (e) { }
+  $('redPower').innerHTML = `
+    <text class="rd-h" x="10" y="16">Electrical power: where every pump gets its electricity</text>
+    <g id="rdL1"><path class="rd-w" d="M40,46 V86"/><path class="rd-pyl" d="M32,46 L40,28 L48,46 M34,40 H46"/><text class="rd-t" x="50" y="40">Line 1</text></g>
+    <g id="rdL2"><path class="rd-w" d="M100,46 V86"/><path class="rd-pyl" d="M92,46 L100,28 L108,46 M94,40 H106"/><text class="rd-t" x="110" y="40">Line 2</text></g>
+    <path class="rd-w" id="rdSwy" d="M40,86 H100 M70,86 V120"/><text class="rd-t" x="114" y="90">switchyard</text>
+    <path class="rd-w" id="rdNS" d="M70,120 H330"/><text class="rd-t" x="200" y="114" text-anchor="middle">non-safety buses</text>
+    <g id="rdNSl"><path class="rd-w" d="M120,120 V146 M190,120 V146 M260,120 V146 M320,120 V146"/>
+    <text class="rd-t" x="120" y="160" text-anchor="middle">RCP ×4</text><text class="rd-t" x="190" y="160" text-anchor="middle">MFP ×2</text><text class="rd-t" x="260" y="160" text-anchor="middle">CW ×3</text><text class="rd-t" x="320" y="160" text-anchor="middle">heaters</text></g>
+    <path class="rd-w" id="rdTA" d="M70,120 V190 H110"/><path class="rd-w" id="rdTB" d="M70,190 V240 H110"/>
+    <path class="rd-w" id="rdBA" d="M110,190 H360"/><text class="rd-tb" x="116" y="184">Safety bus A</text>
+    <path class="rd-w" id="rdBB" d="M110,240 H360"/><text class="rd-tb" x="116" y="234">Safety bus B</text>
+    <g id="rdEA"><path class="rd-w" d="M380,190 H360"/><circle class="rd-g" cx="398" cy="190" r="16"/><text class="rd-t" x="398" y="194" text-anchor="middle">G</text><text class="rd-t" x="420" y="194">EDG-A</text></g>
+    <g id="rdEB"><path class="rd-w" d="M380,240 H360"/><circle class="rd-g" cx="398" cy="240" r="16"/><text class="rd-t" x="398" y="244" text-anchor="middle">G</text><text class="rd-t" x="420" y="244">EDG-B</text></g>
+    <path class="rd-w" id="rdLA" d="M200,190 V206 M290,190 V206"/><text class="rd-t" x="200" y="218" text-anchor="middle">HPI-A</text><text class="rd-t" x="290" y="218" text-anchor="middle">AFW MD-A</text>
+    <path class="rd-w" id="rdLB" d="M200,240 V256 M290,240 V256"/><text class="rd-t" x="200" y="268" text-anchor="middle">HPI-B</text><text class="rd-t" x="290" y="268" text-anchor="middle">AFW MD-B</text>
+    <path class="rd-st" id="rdTD" d="M515,60 V100"/><text class="rd-t" x="515" y="52" text-anchor="middle">steam</text><rect class="rd-g" x="497" y="100" width="36" height="22" rx="4"/><text class="rd-t" x="515" y="115" text-anchor="middle">TD</text><text class="rd-t" x="515" y="138" text-anchor="middle">AFW pump:</text>
+    <text class="rd-t" x="515" y="152" text-anchor="middle">no AC</text><text class="rd-t" x="515" y="166" text-anchor="middle">needed</text>`;
+  $('redLogic').innerHTML = `
+    <text class="rd-h" x="10" y="16">Trip logic: two of four channels must agree</text>
+    ${[0, 1, 2, 3].map(i => `<g id="rdC${i}"><rect class="rd-ch" x="14" y="${34 + i * 50}" width="96" height="36" rx="5"/><circle class="rd-lamp" cx="32" cy="${52 + i * 50}" r="7"/><text class="rd-t" x="46" y="${56 + i * 50}">Ch. ${['I', 'II', 'III', 'IV'][i]}</text><path class="rd-sig" d="M110,${52 + i * 50} H136 L170,142"/></g>`).join('')}
+    <rect class="rd-gate" id="rdGate" x="170" y="110" width="72" height="64" rx="8"/><text class="rd-gt" x="206" y="140" text-anchor="middle">2 / 4</text><text class="rd-t" x="206" y="160" text-anchor="middle" id="rdVotes">0 votes</text>
+    <path class="rd-sig" id="rdOut" d="M242,142 H262"/>
+    <rect class="rd-ch" x="262" y="108" width="166" height="68" rx="5"/><text class="rd-tb" x="345" y="128" text-anchor="middle">Reactor trip breakers</text><text class="rd-t" x="345" y="145" text-anchor="middle">A and B, in series</text><text class="rd-t" x="345" y="164" text-anchor="middle" id="rdBrk">closed</text>
+    <text class="rd-t" x="262" y="200">Either breaker opening</text><text class="rd-t" x="262" y="215">drops every control rod</text><text class="rd-t" x="262" y="230">by gravity.</text>
+    <text class="rd-t" x="14" y="262" id="rdCause"></text>`;
+}
+function updateRed() {
+  const s = S; if (!s || !s.red || $('redBody').hidden) { if (s && s.red) redSummary(s); return; }
+  for (const g of RED_GROUPS) {
+    let down = 0;
+    g.units.forEach((u, k) => {
+      const st = u.st(s), el = $(`ru-${g.id}-${k}`);
+      el.className = 'red-u st-' + st; $(`rs-${g.id}-${k}`).textContent = RED_ST[st] || st;
+      if (RED_DOWN.has(st)) down++;
+    });
+    const need = g.need(s), have = g.avail ? g.avail(s) : g.units.length - down, m = $('rm-' + g.id);
+    if (g.id === 'relief') { m.textContent = 'passive'; m.className = 'red-m ok'; }
+    else if (g.id === 'rcp' && need === 4) { m.textContent = have >= 4 ? 'all 4 needed at power' : 'trip: flow too low'; m.className = 'red-m ' + (have >= 4 ? 'warn' : 'bad'); }
+    else if (g.id === 'rps') { const sp = have - 2, ft = s.red.ch.filter(c => c === 'trip').length; if (ft && !s.trip) { m.textContent = ft + ' in trip · one more trips the reactor'; m.className = 'red-m warn'; } else { m.textContent = sp >= 2 ? '2 of 4 · 2 spare' : sp === 1 ? '2 of 3 · 1 spare' : 'protection lost'; m.className = 'red-m ' + (sp >= 2 ? 'ok' : sp === 1 ? 'warn' : 'bad'); } }
+    else if (!need) { m.textContent = `${have} of ${g.units.length} ready · none needed now`; m.className = 'red-m ok'; }
+    else { const sp = have - need; m.textContent = sp > 0 ? `needs ${need} · ${sp} spare` : sp === 0 ? `needs ${need} · no spare` : `needs ${need} · only ${Math.max(0, have)}`; m.className = 'red-m ' + (sp > 0 ? 'ok' : sp === 0 ? 'warn' : 'bad'); }
+    const n = g.note ? g.note(s) : ''; $('rn-' + g.id).textContent = n; $('rn-' + g.id).hidden = !n;
+  }
+  // power one-line: energised = yellow, dead = grey
+  const R = s.red, on = (id, v) => { const el = $(id); if (el) el.classList.toggle('live', !!v); };
+  on('rdL1', R.lines[0] && !s.sbo); on('rdL2', R.lines[1] && !s.sbo); on('rdSwy', R.offsite); on('rdNS', R.offsite); on('rdNSl', R.offsite);
+  on('rdTA', R.offsite); on('rdTB', R.offsite); on('rdBA', R.busA); on('rdBB', R.busB); on('rdLA', R.busA); on('rdLB', R.busB);
+  on('rdEA', R.edgRun[0]); on('rdEB', R.edgRun[1]); on('rdTD', R.afwRun[2]);
+  $('rdEA').classList.toggle('dead', !R.edg[0] || s.sbo); $('rdEB').classList.toggle('dead', !R.edg[1] || s.sbo);
+  // trip logic
+  const cause = rpsCause(s); let votes = 0;
+  R.ch.forEach((c, i) => { const t = c === 'trip' || (c === 'ok' && (cause || s.trip)); if (t) votes++; $('rdC' + i).setAttribute('class', c === 'byp' ? 'byp' : t ? 'trip' : 'ok'); });
+  $('rdVotes').textContent = votes + (votes === 1 ? ' vote' : ' votes'); $('rdGate').classList.toggle('trip', votes >= 2 || s.trip); $('rdOut').classList.toggle('trip', votes >= 2 || s.trip);
+  $('rdBrk').textContent = s.trip ? 'OPEN: reactor tripped' : 'closed'; $('rdCause').textContent = s.trip ? 'Cause: ' + s.tripCause : cause ? 'Signal: ' + cause : 'No trip signal';
+  redSummary(s);
+}
+function redSummary(s) {
+  const R = s.red, bad = [...R.lines, ...R.edg, ...R.hpi, ...R.afw, ...R.mfp].filter(x => !x).length + R.ch.filter(c => c !== 'ok').length;
+  $('redSum').textContent = bad ? `${bad} unit${bad > 1 ? 's' : ''} out of service` : 'All trains available';
+  $('redSum').className = 'red-sum ' + (bad ? 'warn' : 'ok');
+}
+
+/* =====================================================================
    Main loop
    ===================================================================== */
 let last = performance.now(), lastUI = 0, lastTr = 0;
@@ -6136,7 +6482,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-buildPID(); buildLegend(); buildReadouts(); buildAnn(); buildTrends(); buildLab(); wireControls();
+buildPID(); buildLegend(); buildReadouts(); buildAnn(); buildTrends(); buildLab(); wireControls(); buildRed();
 FLOWS = [...document.querySelectorAll('#pid .flow')].map(el => ({ el, k: el.dataset.flow, off: 0 }));
 wireTour();
 $('tabSim').onclick = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); route(); };
